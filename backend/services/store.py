@@ -15,6 +15,8 @@ import joblib
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from sklearn.metrics import precision_recall_curve, roc_curve
 
 from src.alerts import rainfall_category
@@ -340,7 +342,19 @@ class DataStore:
         return records
 
     def _fetch_openmeteo_batch_stitch(self, url: str, target_hour_prefix: Optional[str] = None) -> Dict[str, Any]:
-        r = requests.get(url, timeout=12)
+        sess = requests.Session()
+        sess.mount(
+            "https://",
+            HTTPAdapter(
+                max_retries=Retry(
+                    total=2,
+                    backoff_factor=0.6,
+                    status_forcelist=[429, 500, 502, 503, 504],
+                    allowed_methods=["GET"],
+                )
+            ),
+        )
+        r = sess.get(url, headers={"User-Agent": "JalSanketh-Odisha/2.0"}, timeout=(6, 20))
         r.raise_for_status()
         raw = r.json()
         items = raw if isinstance(raw, list) else [raw]
