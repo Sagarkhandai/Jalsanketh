@@ -1,0 +1,3 @@
+# Data sources
+
+Uploaded NWDP Odisha station observations: https://nwdp.nwic.gov.in/ . IMD gauge-based 0.25° daily grid: https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html . Source filenames, SHA-256 checksums, units (in NWDP column names), raw record counts, cleaning and coverage information are in data/processed/odisha_provenance.json. The processed dataset contains 2025 labels matched to actual station measurements. Raw inputs remain with user and are not duplicated in delivery. No data was fabricated. Other supplied NWDP files are not included in active learning because of lack of overlap, unclear rainfall measurement conventions, or incompatible hydrological station identity. No new data acquired. License and timestamp conventions remain unverified.

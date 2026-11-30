@@ -1,0 +1,3888 @@
+{
+  "source": "National Water Data Portal (NWDP) \u2014 Odisha Manual Daily River Discharge",
+  "units": "m3/sec",
+  "station_count": 42,
+  "valid_records": 265513,
+  "start_date": "2001-01-01",
+  "end_date": "2021-12-31",
+  "basins": [
+    {
+      "basin": "Mahanadi",
+      "stations": 23,
+      "rivers": [
+        "Mahanadi"
+      ],
+      "records": 134255,
+      "mean_m3s": 199.485,
+      "max_m3s": 161104.94
+    },
+    {
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "stations": 8,
+      "rivers": [
+        "Duplicate-Rushikulya",
+        "Nagavali",
+        "Vamsadhara"
+      ],
+      "records": 55321,
+      "mean_m3s": 30.136,
+      "max_m3s": 4360.65
+    },
+    {
+      "basin": "Subernarekha",
+      "stations": 4,
+      "rivers": [
+        "Burhabalang",
+        "Subarnarekha"
+      ],
+      "records": 30134,
+      "mean_m3s": 118.231,
+      "max_m3s": 21725.51
+    },
+    {
+      "basin": "Brahmani and Baitarni",
+      "stations": 4,
+      "rivers": [
+        "Baitarani",
+        "Brahmani"
+      ],
+      "records": 28851,
+      "mean_m3s": 347.713,
+      "max_m3s": 951089.0
+    },
+    {
+      "basin": "Godavari",
+      "stations": 3,
+      "rivers": [
+        "Godavari"
+      ],
+      "records": 16952,
+      "mean_m3s": 83.263,
+      "max_m3s": 8030.9
+    }
+  ],
+  "stations": [
+    {
+      "station": "NH-5 Road Bridge, Akhuapada",
+      "district": "JAJAPUR",
+      "river": "Baitarani",
+      "basin": "Brahmani and Baitarni",
+      "tributary": "-",
+      "latitude": 20.9225,
+      "longitude": 86.27222222,
+      "records": 6940,
+      "start_date": "2001-01-01",
+      "end_date": "2020-12-31",
+      "mean_m3s": 563.759,
+      "median_m3s": 184.24,
+      "p90_m3s": 1044.05,
+      "max_m3s": 951089.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 118.234,
+          "max_m3s": 434.37,
+          "count": 589
+        },
+        {
+          "month": 2,
+          "mean_m3s": 87.964,
+          "max_m3s": 356.62,
+          "count": 537
+        },
+        {
+          "month": 3,
+          "mean_m3s": 79.32,
+          "max_m3s": 233.82,
+          "count": 589
+        },
+        {
+          "month": 4,
+          "mean_m3s": 69.523,
+          "max_m3s": 285.37,
+          "count": 570
+        },
+        {
+          "month": 5,
+          "mean_m3s": 82.171,
+          "max_m3s": 372.12,
+          "count": 589
+        },
+        {
+          "month": 6,
+          "mean_m3s": 244.866,
+          "max_m3s": 6719.85,
+          "count": 570
+        },
+        {
+          "month": 7,
+          "mean_m3s": 797.397,
+          "max_m3s": 6916.7,
+          "count": 589
+        },
+        {
+          "month": 8,
+          "mean_m3s": 1092.449,
+          "max_m3s": 11769.62,
+          "count": 589
+        },
+        {
+          "month": 9,
+          "mean_m3s": 1068.177,
+          "max_m3s": 11619.63,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 2518.819,
+          "max_m3s": 951089.0,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 426.754,
+          "max_m3s": 1290.66,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 123.047,
+          "max_m3s": 338.27,
+          "count": 589
+        }
+      ]
+    },
+    {
+      "station": "Khanditar",
+      "district": "JAJAPUR",
+      "river": "Brahmani",
+      "basin": "Brahmani and Baitarni",
+      "tributary": "Kharsua",
+      "latitude": 20.81222222,
+      "longitude": 86.19861111,
+      "records": 7639,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 523.108,
+      "median_m3s": 243.89,
+      "p90_m3s": 927.924,
+      "max_m3s": 641030.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 185.31,
+          "max_m3s": 543.95,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 148.025,
+          "max_m3s": 404.94,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 223.391,
+          "max_m3s": 2396.04,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 195.043,
+          "max_m3s": 530.53,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 228.211,
+          "max_m3s": 1167.35,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 269.045,
+          "max_m3s": 2408.07,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 706.535,
+          "max_m3s": 4845.17,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 2090.588,
+          "max_m3s": 641030.0,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 1045.581,
+          "max_m3s": 5675.87,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 642.717,
+          "max_m3s": 4895.76,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 276.544,
+          "max_m3s": 1100.68,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 208.003,
+          "max_m3s": 595.09,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Naraj",
+      "district": "CUTTACK",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.46888889,
+      "longitude": 85.75888889,
+      "records": 7731,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 2149.952,
+      "median_m3s": 390.43,
+      "p90_m3s": 5865.35,
+      "max_m3s": 161104.94,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 284.778,
+          "max_m3s": 747.88,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 213.174,
+          "max_m3s": 620.7,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 206.078,
+          "max_m3s": 611.77,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 214.693,
+          "max_m3s": 637.3,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 604.745,
+          "max_m3s": 10578.0,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 710.911,
+          "max_m3s": 12554.86,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 3975.057,
+          "max_m3s": 36714.74,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 8399.701,
+          "max_m3s": 161104.94,
+          "count": 682
+        },
+        {
+          "month": 9,
+          "mean_m3s": 6710.311,
+          "max_m3s": 43794.84,
+          "count": 660
+        },
+        {
+          "month": 10,
+          "mean_m3s": 2646.547,
+          "max_m3s": 19051.14,
+          "count": 682
+        },
+        {
+          "month": 11,
+          "mean_m3s": 672.354,
+          "max_m3s": 3603.22,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 362.596,
+          "max_m3s": 1193.33,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Indupur",
+      "district": "KENDRAPARA",
+      "river": "Brahmani",
+      "basin": "Brahmani and Baitarni",
+      "tributary": "-",
+      "latitude": 20.61111111,
+      "longitude": 86.40333333,
+      "records": 7700,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 262.273,
+      "median_m3s": 79.38,
+      "p90_m3s": 588.853,
+      "max_m3s": 52665.67,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 87.397,
+          "max_m3s": 1060.0,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 105.561,
+          "max_m3s": 2323.0,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 99.313,
+          "max_m3s": 1642.0,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 41.564,
+          "max_m3s": 156.25,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 46.644,
+          "max_m3s": 220.246,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 83.047,
+          "max_m3s": 405.938,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 458.59,
+          "max_m3s": 8909.754,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 774.58,
+          "max_m3s": 52665.67,
+          "count": 682
+        },
+        {
+          "month": 9,
+          "mean_m3s": 804.313,
+          "max_m3s": 10671.956,
+          "count": 660
+        },
+        {
+          "month": 10,
+          "mean_m3s": 324.95,
+          "max_m3s": 3628.872,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 188.045,
+          "max_m3s": 4238.0,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 62.617,
+          "max_m3s": 250.16,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Bahalda",
+      "district": "MAYURBHANJ",
+      "river": "Subarnarekha",
+      "basin": "Subernarekha",
+      "tributary": "-",
+      "latitude": 22.40666667,
+      "longitude": 86.07222222,
+      "records": 7639,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 42.15,
+      "median_m3s": 9.99,
+      "p90_m3s": 61.28,
+      "max_m3s": 21725.51,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 5.835,
+          "max_m3s": 15.33,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 5.628,
+          "max_m3s": 15.33,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 4.948,
+          "max_m3s": 14.84,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 4.702,
+          "max_m3s": 26.67,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 7.621,
+          "max_m3s": 1587.33,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 34.885,
+          "max_m3s": 5716.81,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 83.111,
+          "max_m3s": 5943.0,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 174.251,
+          "max_m3s": 21725.51,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 90.108,
+          "max_m3s": 2398.32,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 56.989,
+          "max_m3s": 3391.5,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 24.604,
+          "max_m3s": 1096.0,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 7.771,
+          "max_m3s": 17.28,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Cuttack",
+      "district": "CUTTACK",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.45138889,
+      "longitude": 85.90277778,
+      "records": 7639,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 535.832,
+      "median_m3s": 25.46,
+      "p90_m3s": 1371.158,
+      "max_m3s": 18446.8,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 19.41,
+          "max_m3s": 84.68,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 13.468,
+          "max_m3s": 70.31,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 9.843,
+          "max_m3s": 35.32,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 8.861,
+          "max_m3s": 50.2,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 9.878,
+          "max_m3s": 63.65,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 89.115,
+          "max_m3s": 6205.01,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 1097.003,
+          "max_m3s": 18378.25,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 2288.558,
+          "max_m3s": 17247.13,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 2071.534,
+          "max_m3s": 18446.8,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 605.186,
+          "max_m3s": 6259.33,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 117.334,
+          "max_m3s": 1261.5,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 33.987,
+          "max_m3s": 230.21,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Tarapur",
+      "district": "CUTTACK",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.35055556,
+      "longitude": 86.20666667,
+      "records": 7639,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 343.778,
+      "median_m3s": 67.6,
+      "p90_m3s": 1032.2,
+      "max_m3s": 8899.4,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 52.274,
+          "max_m3s": 283.0,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 38.706,
+          "max_m3s": 329.2,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 30.782,
+          "max_m3s": 435.3,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 32.863,
+          "max_m3s": 590.1,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 36.086,
+          "max_m3s": 326.4,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 156.793,
+          "max_m3s": 2690.6,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 622.405,
+          "max_m3s": 6872.0,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 1198.548,
+          "max_m3s": 5467.0,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 1193.092,
+          "max_m3s": 8899.4,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 526.243,
+          "max_m3s": 4200.0,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 122.226,
+          "max_m3s": 1023.0,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 79.757,
+          "max_m3s": 265.4,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Gorla",
+      "district": "NUAPADA",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.60555556,
+      "longitude": 83.57388889,
+      "records": 1988,
+      "start_date": "2001-01-01",
+      "end_date": "2005-10-31",
+      "mean_m3s": 49.8,
+      "median_m3s": 11.37,
+      "p90_m3s": 62.79,
+      "max_m3s": 8299.504,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 3.394,
+          "max_m3s": 9.4,
+          "count": 124
+        },
+        {
+          "month": 2,
+          "mean_m3s": 2.969,
+          "max_m3s": 9.38,
+          "count": 85
+        },
+        {
+          "month": 3,
+          "mean_m3s": 2.171,
+          "max_m3s": 3.15,
+          "count": 93
+        },
+        {
+          "month": 4,
+          "mean_m3s": 2.043,
+          "max_m3s": 2.2,
+          "count": 90
+        },
+        {
+          "month": 5,
+          "mean_m3s": 2.043,
+          "max_m3s": 2.2,
+          "count": 93
+        },
+        {
+          "month": 6,
+          "mean_m3s": 53.856,
+          "max_m3s": 2385.059,
+          "count": 153
+        },
+        {
+          "month": 7,
+          "mean_m3s": 54.44,
+          "max_m3s": 1549.81,
+          "count": 217
+        },
+        {
+          "month": 8,
+          "mean_m3s": 74.529,
+          "max_m3s": 4205.0,
+          "count": 279
+        },
+        {
+          "month": 9,
+          "mean_m3s": 91.459,
+          "max_m3s": 8299.504,
+          "count": 270
+        },
+        {
+          "month": 10,
+          "mean_m3s": 104.478,
+          "max_m3s": 5444.35,
+          "count": 279
+        },
+        {
+          "month": 11,
+          "mean_m3s": 14.438,
+          "max_m3s": 49.81,
+          "count": 150
+        },
+        {
+          "month": 12,
+          "mean_m3s": 5.785,
+          "max_m3s": 13.08,
+          "count": 155
+        }
+      ]
+    },
+    {
+      "station": "Saradaput",
+      "district": "MALKANGIRI",
+      "river": "Godavari",
+      "basin": "Godavari",
+      "tributary": "-",
+      "latitude": 18.62027778,
+      "longitude": 82.11638889,
+      "records": 6607,
+      "start_date": "2001-01-01",
+      "end_date": "2020-12-31",
+      "mean_m3s": 103.54,
+      "median_m3s": 36.353,
+      "p90_m3s": 232.56,
+      "max_m3s": 8030.9,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 30.121,
+          "max_m3s": 63.21,
+          "count": 558
+        },
+        {
+          "month": 2,
+          "mean_m3s": 23.061,
+          "max_m3s": 66.267,
+          "count": 509
+        },
+        {
+          "month": 3,
+          "mean_m3s": 20.803,
+          "max_m3s": 332.627,
+          "count": 589
+        },
+        {
+          "month": 4,
+          "mean_m3s": 20.431,
+          "max_m3s": 48.906,
+          "count": 510
+        },
+        {
+          "month": 5,
+          "mean_m3s": 27.201,
+          "max_m3s": 928.8,
+          "count": 558
+        },
+        {
+          "month": 6,
+          "mean_m3s": 101.442,
+          "max_m3s": 3392.95,
+          "count": 540
+        },
+        {
+          "month": 7,
+          "mean_m3s": 216.012,
+          "max_m3s": 2515.14,
+          "count": 558
+        },
+        {
+          "month": 8,
+          "mean_m3s": 315.438,
+          "max_m3s": 7343.6,
+          "count": 558
+        },
+        {
+          "month": 9,
+          "mean_m3s": 251.042,
+          "max_m3s": 2416.31,
+          "count": 540
+        },
+        {
+          "month": 10,
+          "mean_m3s": 147.769,
+          "max_m3s": 8030.9,
+          "count": 558
+        },
+        {
+          "month": 11,
+          "mean_m3s": 54.43,
+          "max_m3s": 343.02,
+          "count": 540
+        },
+        {
+          "month": 12,
+          "mean_m3s": 32.179,
+          "max_m3s": 76.0,
+          "count": 589
+        }
+      ]
+    },
+    {
+      "station": "Rajghat",
+      "district": "MAYURBHANJ",
+      "river": "Subarnarekha",
+      "basin": "Subernarekha",
+      "tributary": "-",
+      "latitude": 21.76055556,
+      "longitude": 87.32055556,
+      "records": 7638,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 362.11,
+      "median_m3s": 195.48,
+      "p90_m3s": 811.94,
+      "max_m3s": 7696.82,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 164.44,
+          "max_m3s": 586.68,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 139.494,
+          "max_m3s": 497.19,
+          "count": 592
+        },
+        {
+          "month": 3,
+          "mean_m3s": 122.326,
+          "max_m3s": 397.69,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 108.403,
+          "max_m3s": 315.16,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 109.422,
+          "max_m3s": 725.47,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 275.949,
+          "max_m3s": 7696.82,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 616.292,
+          "max_m3s": 6322.37,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 941.4,
+          "max_m3s": 6315.32,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 840.888,
+          "max_m3s": 5559.23,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 530.107,
+          "max_m3s": 6804.07,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 261.22,
+          "max_m3s": 1084.04,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 209.144,
+          "max_m3s": 1454.1,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Rampur",
+      "district": "SAMBALPUR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 21.73222222,
+      "longitude": 84.01833333,
+      "records": 6118,
+      "start_date": "2001-01-01",
+      "end_date": "2017-05-31",
+      "mean_m3s": 35.323,
+      "median_m3s": 0.0,
+      "p90_m3s": 72.134,
+      "max_m3s": 6918.886,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.282,
+          "max_m3s": 3.613,
+          "count": 527
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.056,
+          "max_m3s": 3.005,
+          "count": 480
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 590
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 570
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 527
+        },
+        {
+          "month": 6,
+          "mean_m3s": 4.149,
+          "max_m3s": 821.643,
+          "count": 480
+        },
+        {
+          "month": 7,
+          "mean_m3s": 134.017,
+          "max_m3s": 6918.886,
+          "count": 496
+        },
+        {
+          "month": 8,
+          "mean_m3s": 160.768,
+          "max_m3s": 2805.039,
+          "count": 496
+        },
+        {
+          "month": 9,
+          "mean_m3s": 103.913,
+          "max_m3s": 3056.545,
+          "count": 480
+        },
+        {
+          "month": 10,
+          "mean_m3s": 29.425,
+          "max_m3s": 571.273,
+          "count": 496
+        },
+        {
+          "month": 11,
+          "mean_m3s": 5.3,
+          "max_m3s": 42.028,
+          "count": 480
+        },
+        {
+          "month": 12,
+          "mean_m3s": 1.431,
+          "max_m3s": 15.765,
+          "count": 496
+        }
+      ]
+    },
+    {
+      "station": "Pongam",
+      "district": "MALKANGIRI",
+      "river": "Godavari",
+      "basin": "Godavari",
+      "tributary": "-",
+      "latitude": 18.49333333,
+      "longitude": 82.12277778,
+      "records": 4502,
+      "start_date": "2001-01-01",
+      "end_date": "2019-12-31",
+      "mean_m3s": 151.068,
+      "median_m3s": 8.165,
+      "p90_m3s": 262.976,
+      "max_m3s": 6791.508,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 12.317,
+          "max_m3s": 80.624,
+          "count": 371
+        },
+        {
+          "month": 2,
+          "mean_m3s": 9.223,
+          "max_m3s": 55.53,
+          "count": 367
+        },
+        {
+          "month": 3,
+          "mean_m3s": 4.626,
+          "max_m3s": 22.677,
+          "count": 403
+        },
+        {
+          "month": 4,
+          "mean_m3s": 2.708,
+          "max_m3s": 15.512,
+          "count": 360
+        },
+        {
+          "month": 5,
+          "mean_m3s": 1.724,
+          "max_m3s": 11.189,
+          "count": 372
+        },
+        {
+          "month": 6,
+          "mean_m3s": 49.523,
+          "max_m3s": 3668.508,
+          "count": 360
+        },
+        {
+          "month": 7,
+          "mean_m3s": 257.4,
+          "max_m3s": 6791.508,
+          "count": 372
+        },
+        {
+          "month": 8,
+          "mean_m3s": 543.516,
+          "max_m3s": 3668.508,
+          "count": 372
+        },
+        {
+          "month": 9,
+          "mean_m3s": 737.172,
+          "max_m3s": 5668.528,
+          "count": 360
+        },
+        {
+          "month": 10,
+          "mean_m3s": 172.517,
+          "max_m3s": 3668.508,
+          "count": 372
+        },
+        {
+          "month": 11,
+          "mean_m3s": 33.121,
+          "max_m3s": 226.097,
+          "count": 390
+        },
+        {
+          "month": 12,
+          "mean_m3s": 25.88,
+          "max_m3s": 219.943,
+          "count": 403
+        }
+      ]
+    },
+    {
+      "station": "Tulaghat",
+      "district": "KALAHANDI",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Roul",
+      "latitude": 20.32222222,
+      "longitude": 83.61305556,
+      "records": 6406,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 43.242,
+      "median_m3s": 5.335,
+      "p90_m3s": 78.038,
+      "max_m3s": 6443.065,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 3.865,
+          "max_m3s": 12.76,
+          "count": 433
+        },
+        {
+          "month": 2,
+          "mean_m3s": 3.151,
+          "max_m3s": 7.689,
+          "count": 424
+        },
+        {
+          "month": 3,
+          "mean_m3s": 2.187,
+          "max_m3s": 7.305,
+          "count": 527
+        },
+        {
+          "month": 4,
+          "mean_m3s": 1.792,
+          "max_m3s": 15.3,
+          "count": 511
+        },
+        {
+          "month": 5,
+          "mean_m3s": 2.018,
+          "max_m3s": 108.7,
+          "count": 558
+        },
+        {
+          "month": 6,
+          "mean_m3s": 14.593,
+          "max_m3s": 1646.28,
+          "count": 550
+        },
+        {
+          "month": 7,
+          "mean_m3s": 84.791,
+          "max_m3s": 3990.72,
+          "count": 589
+        },
+        {
+          "month": 8,
+          "mean_m3s": 150.609,
+          "max_m3s": 3684.92,
+          "count": 589
+        },
+        {
+          "month": 9,
+          "mean_m3s": 166.873,
+          "max_m3s": 6443.065,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 37.352,
+          "max_m3s": 1271.785,
+          "count": 558
+        },
+        {
+          "month": 11,
+          "mean_m3s": 8.884,
+          "max_m3s": 70.827,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 5.895,
+          "max_m3s": 34.87,
+          "count": 527
+        }
+      ]
+    },
+    {
+      "station": "Bargaon",
+      "district": "BALANGIR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 20.40027778,
+      "longitude": 83.32722222,
+      "records": 6522,
+      "start_date": "2001-01-01",
+      "end_date": "2021-05-11",
+      "mean_m3s": 38.608,
+      "median_m3s": 0.0,
+      "p90_m3s": 91.46,
+      "max_m3s": 4951.088,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 8.951,
+          "max_m3s": 91.46,
+          "count": 558
+        },
+        {
+          "month": 2,
+          "mean_m3s": 3.211,
+          "max_m3s": 50.222,
+          "count": 509
+        },
+        {
+          "month": 3,
+          "mean_m3s": 1.71,
+          "max_m3s": 46.68,
+          "count": 558
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 540
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 569
+        },
+        {
+          "month": 6,
+          "mean_m3s": 11.441,
+          "max_m3s": 369.401,
+          "count": 540
+        },
+        {
+          "month": 7,
+          "mean_m3s": 94.402,
+          "max_m3s": 3534.2,
+          "count": 558
+        },
+        {
+          "month": 8,
+          "mean_m3s": 151.671,
+          "max_m3s": 4951.088,
+          "count": 558
+        },
+        {
+          "month": 9,
+          "mean_m3s": 109.874,
+          "max_m3s": 3718.65,
+          "count": 540
+        },
+        {
+          "month": 10,
+          "mean_m3s": 47.462,
+          "max_m3s": 387.837,
+          "count": 558
+        },
+        {
+          "month": 11,
+          "mean_m3s": 18.319,
+          "max_m3s": 91.46,
+          "count": 510
+        },
+        {
+          "month": 12,
+          "mean_m3s": 10.634,
+          "max_m3s": 91.46,
+          "count": 524
+        }
+      ]
+    },
+    {
+      "station": "Burat",
+      "district": "KALAHANDI",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 20.17111111,
+      "longitude": 83.48388889,
+      "records": 6882,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 21.831,
+      "median_m3s": 8.351,
+      "p90_m3s": 46.741,
+      "max_m3s": 4906.25,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 8.64,
+          "max_m3s": 32.57,
+          "count": 558
+        },
+        {
+          "month": 2,
+          "mean_m3s": 7.406,
+          "max_m3s": 25.539,
+          "count": 481
+        },
+        {
+          "month": 3,
+          "mean_m3s": 13.86,
+          "max_m3s": 1124.0,
+          "count": 558
+        },
+        {
+          "month": 4,
+          "mean_m3s": 5.162,
+          "max_m3s": 25.539,
+          "count": 540
+        },
+        {
+          "month": 5,
+          "mean_m3s": 4.263,
+          "max_m3s": 25.539,
+          "count": 558
+        },
+        {
+          "month": 6,
+          "mean_m3s": 10.321,
+          "max_m3s": 204.3,
+          "count": 600
+        },
+        {
+          "month": 7,
+          "mean_m3s": 28.298,
+          "max_m3s": 646.986,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 51.681,
+          "max_m3s": 1071.24,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 66.314,
+          "max_m3s": 4906.25,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 28.206,
+          "max_m3s": 238.18,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 16.61,
+          "max_m3s": 88.293,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 11.262,
+          "max_m3s": 67.824,
+          "count": 527
+        }
+      ]
+    },
+    {
+      "station": "Balianta",
+      "district": "KHORDHA",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.30444444,
+      "longitude": 85.88055556,
+      "records": 7609,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 65.882,
+      "median_m3s": 0.0,
+      "p90_m3s": 176.671,
+      "max_m3s": 4670.61,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 9.277,
+          "max_m3s": 200.2,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 5.83,
+          "max_m3s": 150.0,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 2.302,
+          "max_m3s": 70.5,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 1.304,
+          "max_m3s": 30.4,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.898,
+          "max_m3s": 20.0,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 3.71,
+          "max_m3s": 689.808,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 128.409,
+          "max_m3s": 4551.214,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 267.787,
+          "max_m3s": 3595.211,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 266.849,
+          "max_m3s": 4670.61,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 62.818,
+          "max_m3s": 674.198,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 17.945,
+          "max_m3s": 268.18,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 13.486,
+          "max_m3s": 238.5,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Tumulibud",
+      "district": "SUNDARGARH",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 21.89666667,
+      "longitude": 84.03138889,
+      "records": 5259,
+      "start_date": "2001-01-01",
+      "end_date": "2017-06-30",
+      "mean_m3s": 34.426,
+      "median_m3s": 1.212,
+      "p90_m3s": 77.421,
+      "max_m3s": 4389.514,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.952,
+          "max_m3s": 5.99,
+          "count": 434
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 395
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 429
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 450
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 465
+        },
+        {
+          "month": 6,
+          "mean_m3s": 0.895,
+          "max_m3s": 95.804,
+          "count": 436
+        },
+        {
+          "month": 7,
+          "mean_m3s": 168.999,
+          "max_m3s": 4389.514,
+          "count": 464
+        },
+        {
+          "month": 8,
+          "mean_m3s": 142.311,
+          "max_m3s": 4389.514,
+          "count": 448
+        },
+        {
+          "month": 9,
+          "mean_m3s": 70.667,
+          "max_m3s": 537.118,
+          "count": 450
+        },
+        {
+          "month": 10,
+          "mean_m3s": 11.358,
+          "max_m3s": 82.268,
+          "count": 434
+        },
+        {
+          "month": 11,
+          "mean_m3s": 1.888,
+          "max_m3s": 9.6,
+          "count": 420
+        },
+        {
+          "month": 12,
+          "mean_m3s": 1.271,
+          "max_m3s": 2.088,
+          "count": 434
+        }
+      ]
+    },
+    {
+      "station": "Gumuda Bridge",
+      "district": "RAYAGADA",
+      "river": "Vamsadhara",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.23416667,
+      "longitude": 83.76805556,
+      "records": 7033,
+      "start_date": "2001-01-01",
+      "end_date": "2021-01-31",
+      "mean_m3s": 147.187,
+      "median_m3s": 33.731,
+      "p90_m3s": 412.084,
+      "max_m3s": 4360.65,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 34.104,
+          "max_m3s": 194.977,
+          "count": 620
+        },
+        {
+          "month": 2,
+          "mean_m3s": 20.838,
+          "max_m3s": 103.17,
+          "count": 537
+        },
+        {
+          "month": 3,
+          "mean_m3s": 15.267,
+          "max_m3s": 71.525,
+          "count": 589
+        },
+        {
+          "month": 4,
+          "mean_m3s": 14.477,
+          "max_m3s": 59.338,
+          "count": 570
+        },
+        {
+          "month": 5,
+          "mean_m3s": 16.191,
+          "max_m3s": 221.478,
+          "count": 589
+        },
+        {
+          "month": 6,
+          "mean_m3s": 54.937,
+          "max_m3s": 1120.714,
+          "count": 570
+        },
+        {
+          "month": 7,
+          "mean_m3s": 197.426,
+          "max_m3s": 3672.39,
+          "count": 589
+        },
+        {
+          "month": 8,
+          "mean_m3s": 494.395,
+          "max_m3s": 3488.005,
+          "count": 589
+        },
+        {
+          "month": 9,
+          "mean_m3s": 457.975,
+          "max_m3s": 4360.65,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 279.518,
+          "max_m3s": 2770.183,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 133.177,
+          "max_m3s": 1740.94,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 54.778,
+          "max_m3s": 264.806,
+          "count": 651
+        }
+      ]
+    },
+    {
+      "station": "JK Pur",
+      "district": "GAJAPATI",
+      "river": "Nagavali",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.25694444,
+      "longitude": 83.43305556,
+      "records": 5812,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 32.261,
+      "median_m3s": 11.404,
+      "p90_m3s": 77.96,
+      "max_m3s": 3989.286,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 12.992,
+          "max_m3s": 48.17,
+          "count": 495
+        },
+        {
+          "month": 2,
+          "mean_m3s": 11.479,
+          "max_m3s": 35.97,
+          "count": 452
+        },
+        {
+          "month": 3,
+          "mean_m3s": 9.17,
+          "max_m3s": 26.334,
+          "count": 496
+        },
+        {
+          "month": 4,
+          "mean_m3s": 8.259,
+          "max_m3s": 35.196,
+          "count": 480
+        },
+        {
+          "month": 5,
+          "mean_m3s": 8.419,
+          "max_m3s": 41.72,
+          "count": 496
+        },
+        {
+          "month": 6,
+          "mean_m3s": 16.746,
+          "max_m3s": 595.66,
+          "count": 480
+        },
+        {
+          "month": 7,
+          "mean_m3s": 64.793,
+          "max_m3s": 3989.286,
+          "count": 496
+        },
+        {
+          "month": 8,
+          "mean_m3s": 102.713,
+          "max_m3s": 2322.807,
+          "count": 496
+        },
+        {
+          "month": 9,
+          "mean_m3s": 65.72,
+          "max_m3s": 595.66,
+          "count": 480
+        },
+        {
+          "month": 10,
+          "mean_m3s": 42.444,
+          "max_m3s": 390.098,
+          "count": 496
+        },
+        {
+          "month": 11,
+          "mean_m3s": 23.091,
+          "max_m3s": 146.843,
+          "count": 480
+        },
+        {
+          "month": 12,
+          "mean_m3s": 18.048,
+          "max_m3s": 60.85,
+          "count": 465
+        }
+      ]
+    },
+    {
+      "station": "Jagatpur",
+      "district": "CUTTACK",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.50555556,
+      "longitude": 85.93472222,
+      "records": 7638,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 89.976,
+      "median_m3s": 29.54,
+      "p90_m3s": 161.25,
+      "max_m3s": 3690.57,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 27.722,
+          "max_m3s": 134.28,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 28.347,
+          "max_m3s": 114.0,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 25.621,
+          "max_m3s": 126.8,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 24.922,
+          "max_m3s": 94.53,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 28.237,
+          "max_m3s": 171.51,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 89.352,
+          "max_m3s": 1832.0,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 170.7,
+          "max_m3s": 3370.96,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 232.791,
+          "max_m3s": 2500.03,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 265.186,
+          "max_m3s": 3690.57,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 98.798,
+          "max_m3s": 1128.2,
+          "count": 650
+        },
+        {
+          "month": 11,
+          "mean_m3s": 47.28,
+          "max_m3s": 139.92,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 34.803,
+          "max_m3s": 138.76,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Maneswar",
+      "district": "SAMBALPUR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.45222222,
+      "longitude": 83.96361111,
+      "records": 4423,
+      "start_date": "2001-01-01",
+      "end_date": "2017-06-30",
+      "mean_m3s": 43.087,
+      "median_m3s": 3.2,
+      "p90_m3s": 52.279,
+      "max_m3s": 3679.443,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.714,
+          "max_m3s": 22.057,
+          "count": 310
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.321,
+          "max_m3s": 3.2,
+          "count": 282
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.075,
+          "max_m3s": 0.82,
+          "count": 341
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 330
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.557,
+          "max_m3s": 8.96,
+          "count": 341
+        },
+        {
+          "month": 6,
+          "mean_m3s": 5.234,
+          "max_m3s": 1447.753,
+          "count": 380
+        },
+        {
+          "month": 7,
+          "mean_m3s": 122.523,
+          "max_m3s": 3679.443,
+          "count": 430
+        },
+        {
+          "month": 8,
+          "mean_m3s": 208.41,
+          "max_m3s": 3679.443,
+          "count": 465
+        },
+        {
+          "month": 9,
+          "mean_m3s": 54.764,
+          "max_m3s": 923.895,
+          "count": 450
+        },
+        {
+          "month": 10,
+          "mean_m3s": 20.268,
+          "max_m3s": 790.532,
+          "count": 434
+        },
+        {
+          "month": 11,
+          "mean_m3s": 7.435,
+          "max_m3s": 22.057,
+          "count": 350
+        },
+        {
+          "month": 12,
+          "mean_m3s": 5.802,
+          "max_m3s": 22.057,
+          "count": 310
+        }
+      ]
+    },
+    {
+      "station": "Takla",
+      "district": "NUAPADA",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 20.30861111,
+      "longitude": 82.8475,
+      "records": 6614,
+      "start_date": "2001-02-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 36.455,
+      "median_m3s": 2.81,
+      "p90_m3s": 77.09,
+      "max_m3s": 3654.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 3.057,
+          "max_m3s": 22.813,
+          "count": 496
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.692,
+          "max_m3s": 22.313,
+          "count": 481
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.276,
+          "max_m3s": 9.09,
+          "count": 527
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.121,
+          "max_m3s": 2.05,
+          "count": 510
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.146,
+          "max_m3s": 9.09,
+          "count": 557
+        },
+        {
+          "month": 6,
+          "mean_m3s": 16.363,
+          "max_m3s": 1595.254,
+          "count": 546
+        },
+        {
+          "month": 7,
+          "mean_m3s": 76.041,
+          "max_m3s": 2625.57,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 143.18,
+          "max_m3s": 3654.0,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 120.099,
+          "max_m3s": 2299.614,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 31.405,
+          "max_m3s": 1057.127,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 7.112,
+          "max_m3s": 61.46,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 4.99,
+          "max_m3s": 95.034,
+          "count": 528
+        }
+      ]
+    },
+    {
+      "station": "Nahada",
+      "district": "GANJAM",
+      "river": "Duplicate-Rushikulya",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.76638889,
+      "longitude": 84.63333333,
+      "records": 7484,
+      "start_date": "2001-01-01",
+      "end_date": "2021-06-30",
+      "mean_m3s": 22.536,
+      "median_m3s": 0.26,
+      "p90_m3s": 49.816,
+      "max_m3s": 2989.29,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.796,
+          "max_m3s": 13.076,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.486,
+          "max_m3s": 57.416,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.165,
+          "max_m3s": 17.63,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.034,
+          "max_m3s": 1.265,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.197,
+          "max_m3s": 24.635,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 4.469,
+          "max_m3s": 305.624,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 37.898,
+          "max_m3s": 872.13,
+          "count": 619
+        },
+        {
+          "month": 8,
+          "mean_m3s": 62.793,
+          "max_m3s": 822.536,
+          "count": 619
+        },
+        {
+          "month": 9,
+          "mean_m3s": 89.748,
+          "max_m3s": 1976.808,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 63.231,
+          "max_m3s": 2989.29,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 11.991,
+          "max_m3s": 679.42,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 3.556,
+          "max_m3s": 145.337,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Nandigarh",
+      "district": "GANJAM",
+      "river": "Duplicate-Rushikulya",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.66527778,
+      "longitude": 84.54416667,
+      "records": 7452,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 14.839,
+      "median_m3s": 0.0,
+      "p90_m3s": 32.62,
+      "max_m3s": 2509.639,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.165,
+          "max_m3s": 34.534,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.175,
+          "max_m3s": 33.41,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.492,
+          "max_m3s": 12.27,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.334,
+          "max_m3s": 8.052,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.316,
+          "max_m3s": 19.097,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 2.178,
+          "max_m3s": 133.686,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 9.796,
+          "max_m3s": 264.608,
+          "count": 619
+        },
+        {
+          "month": 8,
+          "mean_m3s": 30.539,
+          "max_m3s": 700.981,
+          "count": 588
+        },
+        {
+          "month": 9,
+          "mean_m3s": 62.403,
+          "max_m3s": 1126.028,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 57.921,
+          "max_m3s": 2509.639,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 11.872,
+          "max_m3s": 264.608,
+          "count": 629
+        },
+        {
+          "month": 12,
+          "mean_m3s": 2.475,
+          "max_m3s": 15.906,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Chatikuda",
+      "district": "KALAHANDI",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 19.96638889,
+      "longitude": 83.26916667,
+      "records": 6881,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 13.062,
+      "median_m3s": 1.011,
+      "p90_m3s": 26.87,
+      "max_m3s": 1485.41,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 1.946,
+          "max_m3s": 17.03,
+          "count": 558
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.899,
+          "max_m3s": 7.44,
+          "count": 480
+        },
+        {
+          "month": 3,
+          "mean_m3s": 1.018,
+          "max_m3s": 10.79,
+          "count": 527
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.42,
+          "max_m3s": 4.11,
+          "count": 540
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.573,
+          "max_m3s": 50.95,
+          "count": 557
+        },
+        {
+          "month": 6,
+          "mean_m3s": 12.613,
+          "max_m3s": 955.23,
+          "count": 571
+        },
+        {
+          "month": 7,
+          "mean_m3s": 24.326,
+          "max_m3s": 1485.41,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 38.782,
+          "max_m3s": 1049.8,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 41.114,
+          "max_m3s": 1326.92,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 15.373,
+          "max_m3s": 430.84,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 7.004,
+          "max_m3s": 30.24,
+          "count": 599
+        },
+        {
+          "month": 12,
+          "mean_m3s": 4.343,
+          "max_m3s": 28.515,
+          "count": 589
+        }
+      ]
+    },
+    {
+      "station": "Baghupalli",
+      "district": "BARGARH",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 21.1875,
+      "longitude": 83.88055556,
+      "records": 4688,
+      "start_date": "2001-01-01",
+      "end_date": "2017-12-31",
+      "mean_m3s": 31.305,
+      "median_m3s": 0.0,
+      "p90_m3s": 88.05,
+      "max_m3s": 1374.07,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.06,
+          "max_m3s": 1.15,
+          "count": 341
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 338
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 372
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.079,
+          "max_m3s": 0.95,
+          "count": 360
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.073,
+          "max_m3s": 0.95,
+          "count": 403
+        },
+        {
+          "month": 6,
+          "mean_m3s": 3.036,
+          "max_m3s": 118.641,
+          "count": 390
+        },
+        {
+          "month": 7,
+          "mean_m3s": 138.067,
+          "max_m3s": 1374.07,
+          "count": 403
+        },
+        {
+          "month": 8,
+          "mean_m3s": 104.688,
+          "max_m3s": 789.28,
+          "count": 403
+        },
+        {
+          "month": 9,
+          "mean_m3s": 79.943,
+          "max_m3s": 1120.908,
+          "count": 390
+        },
+        {
+          "month": 10,
+          "mean_m3s": 30.793,
+          "max_m3s": 177.25,
+          "count": 403
+        },
+        {
+          "month": 11,
+          "mean_m3s": 8.95,
+          "max_m3s": 75.739,
+          "count": 420
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.688,
+          "max_m3s": 8.281,
+          "count": 465
+        }
+      ]
+    },
+    {
+      "station": "Kadaligarh",
+      "district": "SAMBALPUR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.93611111,
+      "longitude": 84.31305556,
+      "records": 3836,
+      "start_date": "2001-01-01",
+      "end_date": "2017-05-31",
+      "mean_m3s": 12.641,
+      "median_m3s": 0.0,
+      "p90_m3s": 18.175,
+      "max_m3s": 1307.502,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 341
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 310
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 334
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 360
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 372
+        },
+        {
+          "month": 6,
+          "mean_m3s": 1.919,
+          "max_m3s": 80.897,
+          "count": 218
+        },
+        {
+          "month": 7,
+          "mean_m3s": 101.153,
+          "max_m3s": 1307.502,
+          "count": 310
+        },
+        {
+          "month": 8,
+          "mean_m3s": 37.808,
+          "max_m3s": 1307.502,
+          "count": 310
+        },
+        {
+          "month": 9,
+          "mean_m3s": 14.375,
+          "max_m3s": 355.738,
+          "count": 300
+        },
+        {
+          "month": 10,
+          "mean_m3s": 1.82,
+          "max_m3s": 56.078,
+          "count": 310
+        },
+        {
+          "month": 11,
+          "mean_m3s": 0.322,
+          "max_m3s": 0.7,
+          "count": 330
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.036,
+          "max_m3s": 0.218,
+          "count": 341
+        }
+      ]
+    },
+    {
+      "station": "Baripada",
+      "district": "MAYURBHANJ",
+      "river": "Burhabalang",
+      "basin": "Subernarekha",
+      "tributary": "-",
+      "latitude": 22.00138889,
+      "longitude": 86.69555556,
+      "records": 7582,
+      "start_date": "2001-01-27",
+      "end_date": "2021-11-30",
+      "mean_m3s": 44.707,
+      "median_m3s": 25.41,
+      "p90_m3s": 100.47,
+      "max_m3s": 1270.04,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 23.784,
+          "max_m3s": 42.82,
+          "count": 625
+        },
+        {
+          "month": 2,
+          "mean_m3s": 19.198,
+          "max_m3s": 36.68,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 16.711,
+          "max_m3s": 32.62,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 15.13,
+          "max_m3s": 27.1,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 14.504,
+          "max_m3s": 233.76,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 26.406,
+          "max_m3s": 1270.04,
+          "count": 629
+        },
+        {
+          "month": 7,
+          "mean_m3s": 58.297,
+          "max_m3s": 701.99,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 94.108,
+          "max_m3s": 877.62,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 108.862,
+          "max_m3s": 1254.87,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 77.435,
+          "max_m3s": 1254.87,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 47.134,
+          "max_m3s": 269.16,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 30.333,
+          "max_m3s": 57.4,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "K. Singhpur",
+      "district": "GAJAPATI",
+      "river": "Nagavali",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.46638889,
+      "longitude": 83.30833333,
+      "records": 5478,
+      "start_date": "2001-01-01",
+      "end_date": "2018-12-31",
+      "mean_m3s": 14.624,
+      "median_m3s": 6.55,
+      "p90_m3s": 30.29,
+      "max_m3s": 1131.55,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 5.909,
+          "max_m3s": 11.58,
+          "count": 465
+        },
+        {
+          "month": 2,
+          "mean_m3s": 4.406,
+          "max_m3s": 10.01,
+          "count": 423
+        },
+        {
+          "month": 3,
+          "mean_m3s": 3.741,
+          "max_m3s": 11.58,
+          "count": 465
+        },
+        {
+          "month": 4,
+          "mean_m3s": 3.132,
+          "max_m3s": 15.37,
+          "count": 450
+        },
+        {
+          "month": 5,
+          "mean_m3s": 3.134,
+          "max_m3s": 16.45,
+          "count": 465
+        },
+        {
+          "month": 6,
+          "mean_m3s": 10.327,
+          "max_m3s": 595.23,
+          "count": 450
+        },
+        {
+          "month": 7,
+          "mean_m3s": 25.983,
+          "max_m3s": 592.552,
+          "count": 465
+        },
+        {
+          "month": 8,
+          "mean_m3s": 49.037,
+          "max_m3s": 1131.55,
+          "count": 465
+        },
+        {
+          "month": 9,
+          "mean_m3s": 34.906,
+          "max_m3s": 330.879,
+          "count": 450
+        },
+        {
+          "month": 10,
+          "mean_m3s": 17.663,
+          "max_m3s": 143.7,
+          "count": 465
+        },
+        {
+          "month": 11,
+          "mean_m3s": 9.383,
+          "max_m3s": 47.498,
+          "count": 450
+        },
+        {
+          "month": 12,
+          "mean_m3s": 6.918,
+          "max_m3s": 19.54,
+          "count": 465
+        }
+      ]
+    },
+    {
+      "station": "Nuaguda",
+      "district": "KORAPUT",
+      "river": "Godavari",
+      "basin": "Godavari",
+      "tributary": "-",
+      "latitude": 18.97027778,
+      "longitude": 82.61916667,
+      "records": 5843,
+      "start_date": "2001-01-01",
+      "end_date": "2016-12-31",
+      "mean_m3s": 8.091,
+      "median_m3s": 1.865,
+      "p90_m3s": 16.539,
+      "max_m3s": 1028.49,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.052,
+          "max_m3s": 11.31,
+          "count": 496
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.571,
+          "max_m3s": 8.54,
+          "count": 452
+        },
+        {
+          "month": 3,
+          "mean_m3s": 1.46,
+          "max_m3s": 10.92,
+          "count": 496
+        },
+        {
+          "month": 4,
+          "mean_m3s": 1.548,
+          "max_m3s": 29.8,
+          "count": 480
+        },
+        {
+          "month": 5,
+          "mean_m3s": 1.18,
+          "max_m3s": 11.31,
+          "count": 496
+        },
+        {
+          "month": 6,
+          "mean_m3s": 10.237,
+          "max_m3s": 1028.49,
+          "count": 480
+        },
+        {
+          "month": 7,
+          "mean_m3s": 15.158,
+          "max_m3s": 409.93,
+          "count": 495
+        },
+        {
+          "month": 8,
+          "mean_m3s": 25.635,
+          "max_m3s": 374.45,
+          "count": 496
+        },
+        {
+          "month": 9,
+          "mean_m3s": 21.47,
+          "max_m3s": 545.92,
+          "count": 480
+        },
+        {
+          "month": 10,
+          "mean_m3s": 10.879,
+          "max_m3s": 219.772,
+          "count": 496
+        },
+        {
+          "month": 11,
+          "mean_m3s": 2.705,
+          "max_m3s": 17.44,
+          "count": 480
+        },
+        {
+          "month": 12,
+          "mean_m3s": 2.752,
+          "max_m3s": 13.63,
+          "count": 496
+        }
+      ]
+    },
+    {
+      "station": "Nimapada",
+      "district": "PURI",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.05527778,
+      "longitude": 86.02111111,
+      "records": 7059,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 20.186,
+      "median_m3s": 0.0,
+      "p90_m3s": 54.555,
+      "max_m3s": 923.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 9.706,
+          "max_m3s": 63.182,
+          "count": 620
+        },
+        {
+          "month": 2,
+          "mean_m3s": 9.733,
+          "max_m3s": 61.318,
+          "count": 564
+        },
+        {
+          "month": 3,
+          "mean_m3s": 9.945,
+          "max_m3s": 60.582,
+          "count": 620
+        },
+        {
+          "month": 4,
+          "mean_m3s": 19.012,
+          "max_m3s": 395.112,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 10.481,
+          "max_m3s": 63.937,
+          "count": 620
+        },
+        {
+          "month": 6,
+          "mean_m3s": 18.921,
+          "max_m3s": 549.0,
+          "count": 570
+        },
+        {
+          "month": 7,
+          "mean_m3s": 39.81,
+          "max_m3s": 708.07,
+          "count": 589
+        },
+        {
+          "month": 8,
+          "mean_m3s": 48.513,
+          "max_m3s": 708.07,
+          "count": 589
+        },
+        {
+          "month": 9,
+          "mean_m3s": 49.559,
+          "max_m3s": 923.0,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 11.804,
+          "max_m3s": 256.957,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 8.4,
+          "max_m3s": 63.937,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 7.384,
+          "max_m3s": 47.972,
+          "count": 558
+        }
+      ]
+    },
+    {
+      "station": "Takara",
+      "district": "NAYAGARH",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.37611111,
+      "longitude": 84.77888889,
+      "records": 7305,
+      "start_date": "2001-01-01",
+      "end_date": "2020-12-31",
+      "mean_m3s": 6.888,
+      "median_m3s": 0.346,
+      "p90_m3s": 19.646,
+      "max_m3s": 730.918,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.271,
+          "max_m3s": 5.057,
+          "count": 620
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.143,
+          "max_m3s": 5.342,
+          "count": 565
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.08,
+          "max_m3s": 3.84,
+          "count": 620
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.346,
+          "max_m3s": 115.102,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.062,
+          "max_m3s": 7.945,
+          "count": 620
+        },
+        {
+          "month": 6,
+          "mean_m3s": 1.992,
+          "max_m3s": 95.654,
+          "count": 600
+        },
+        {
+          "month": 7,
+          "mean_m3s": 8.392,
+          "max_m3s": 187.525,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 20.227,
+          "max_m3s": 315.463,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 29.465,
+          "max_m3s": 730.918,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 17.363,
+          "max_m3s": 267.557,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 3.345,
+          "max_m3s": 83.108,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.62,
+          "max_m3s": 9.747,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Moulabhanja",
+      "district": "GAJAPATI",
+      "river": "Duplicate-Rushikulya",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.38305556,
+      "longitude": 84.57222222,
+      "records": 7454,
+      "start_date": "2001-01-01",
+      "end_date": "2021-06-02",
+      "mean_m3s": 3.002,
+      "median_m3s": 0.023,
+      "p90_m3s": 5.005,
+      "max_m3s": 711.88,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.063,
+          "max_m3s": 6.48,
+          "count": 649
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.063,
+          "max_m3s": 5.991,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.021,
+          "max_m3s": 1.417,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.005,
+          "max_m3s": 0.273,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.063,
+          "max_m3s": 28.084,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 0.512,
+          "max_m3s": 61.378,
+          "count": 602
+        },
+        {
+          "month": 7,
+          "mean_m3s": 1.634,
+          "max_m3s": 130.097,
+          "count": 619
+        },
+        {
+          "month": 8,
+          "mean_m3s": 4.408,
+          "max_m3s": 106.78,
+          "count": 619
+        },
+        {
+          "month": 9,
+          "mean_m3s": 9.598,
+          "max_m3s": 373.718,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 15.843,
+          "max_m3s": 711.88,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 3.821,
+          "max_m3s": 210.91,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.513,
+          "max_m3s": 73.654,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Bansajal",
+      "district": "SAMBALPUR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 21.09972222,
+      "longitude": 84.25222222,
+      "records": 5765,
+      "start_date": "2001-01-01",
+      "end_date": "2017-12-31",
+      "mean_m3s": 6.536,
+      "median_m3s": 0.0,
+      "p90_m3s": 8.677,
+      "max_m3s": 685.985,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.072,
+          "max_m3s": 1.103,
+          "count": 465
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 423
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 480
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.003,
+          "max_m3s": 1.331,
+          "count": 480
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.006,
+          "max_m3s": 3.012,
+          "count": 496
+        },
+        {
+          "month": 6,
+          "mean_m3s": 0.497,
+          "max_m3s": 37.528,
+          "count": 476
+        },
+        {
+          "month": 7,
+          "mean_m3s": 15.835,
+          "max_m3s": 685.985,
+          "count": 496
+        },
+        {
+          "month": 8,
+          "mean_m3s": 50.61,
+          "max_m3s": 685.957,
+          "count": 497
+        },
+        {
+          "month": 9,
+          "mean_m3s": 6.353,
+          "max_m3s": 151.425,
+          "count": 480
+        },
+        {
+          "month": 10,
+          "mean_m3s": 1.813,
+          "max_m3s": 11.864,
+          "count": 496
+        },
+        {
+          "month": 11,
+          "mean_m3s": 0.743,
+          "max_m3s": 13.38,
+          "count": 480
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.189,
+          "max_m3s": 2.2,
+          "count": 496
+        }
+      ]
+    },
+    {
+      "station": "Surubali",
+      "district": "KANDHAMAL",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 20.16972222,
+      "longitude": 83.94666667,
+      "records": 1096,
+      "start_date": "2002-01-01",
+      "end_date": "2004-12-31",
+      "mean_m3s": 35.01,
+      "median_m3s": 4.889,
+      "p90_m3s": 89.21,
+      "max_m3s": 634.24,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.024,
+          "max_m3s": 7.348,
+          "count": 93
+        },
+        {
+          "month": 2,
+          "mean_m3s": 2.318,
+          "max_m3s": 46.684,
+          "count": 85
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 93
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 90
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 93
+        },
+        {
+          "month": 6,
+          "mean_m3s": 15.886,
+          "max_m3s": 229.946,
+          "count": 90
+        },
+        {
+          "month": 7,
+          "mean_m3s": 47.772,
+          "max_m3s": 254.711,
+          "count": 93
+        },
+        {
+          "month": 8,
+          "mean_m3s": 178.849,
+          "max_m3s": 634.24,
+          "count": 93
+        },
+        {
+          "month": 9,
+          "mean_m3s": 112.933,
+          "max_m3s": 634.24,
+          "count": 90
+        },
+        {
+          "month": 10,
+          "mean_m3s": 32.982,
+          "max_m3s": 85.45,
+          "count": 93
+        },
+        {
+          "month": 11,
+          "mean_m3s": 16.394,
+          "max_m3s": 40.605,
+          "count": 90
+        },
+        {
+          "month": 12,
+          "mean_m3s": 8.319,
+          "max_m3s": 14.906,
+          "count": 93
+        }
+      ]
+    },
+    {
+      "station": "Pipalpankha",
+      "district": "GANJAM",
+      "river": "Duplicate-Rushikulya",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.80222222,
+      "longitude": 84.35666667,
+      "records": 7668,
+      "start_date": "2001-01-01",
+      "end_date": "2021-12-31",
+      "mean_m3s": 6.348,
+      "median_m3s": 1.69,
+      "p90_m3s": 13.752,
+      "max_m3s": 591.893,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 1.812,
+          "max_m3s": 7.827,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.177,
+          "max_m3s": 6.424,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 1.063,
+          "max_m3s": 12.46,
+          "count": 651
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.917,
+          "max_m3s": 9.671,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.857,
+          "max_m3s": 12.615,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 2.135,
+          "max_m3s": 76.396,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 6.127,
+          "max_m3s": 328.341,
+          "count": 650
+        },
+        {
+          "month": 8,
+          "mean_m3s": 13.913,
+          "max_m3s": 591.893,
+          "count": 650
+        },
+        {
+          "month": 9,
+          "mean_m3s": 19.475,
+          "max_m3s": 216.405,
+          "count": 630
+        },
+        {
+          "month": 10,
+          "mean_m3s": 19.595,
+          "max_m3s": 499.103,
+          "count": 651
+        },
+        {
+          "month": 11,
+          "mean_m3s": 5.979,
+          "max_m3s": 99.74,
+          "count": 630
+        },
+        {
+          "month": 12,
+          "mean_m3s": 2.779,
+          "max_m3s": 23.357,
+          "count": 651
+        }
+      ]
+    },
+    {
+      "station": "Magurbeda",
+      "district": "BALANGIR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "Tel",
+      "latitude": 20.74361111,
+      "longitude": 83.37833333,
+      "records": 365,
+      "start_date": "2001-01-01",
+      "end_date": "2001-12-31",
+      "mean_m3s": 11.496,
+      "median_m3s": 0.487,
+      "p90_m3s": 23.01,
+      "max_m3s": 588.169,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 31
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 28
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 31
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 30
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 31
+        },
+        {
+          "month": 6,
+          "mean_m3s": 2.17,
+          "max_m3s": 12.07,
+          "count": 30
+        },
+        {
+          "month": 7,
+          "mean_m3s": 81.171,
+          "max_m3s": 588.169,
+          "count": 31
+        },
+        {
+          "month": 8,
+          "mean_m3s": 33.269,
+          "max_m3s": 72.744,
+          "count": 31
+        },
+        {
+          "month": 9,
+          "mean_m3s": 8.901,
+          "max_m3s": 18.678,
+          "count": 30
+        },
+        {
+          "month": 10,
+          "mean_m3s": 7.786,
+          "max_m3s": 25.024,
+          "count": 31
+        },
+        {
+          "month": 11,
+          "mean_m3s": 2.032,
+          "max_m3s": 2.668,
+          "count": 30
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.448,
+          "max_m3s": 1.1,
+          "count": 31
+        }
+      ]
+    },
+    {
+      "station": "Badapandusar",
+      "district": "NAYAGARH",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.15111111,
+      "longitude": 85.18083333,
+      "records": 7610,
+      "start_date": "2001-01-01",
+      "end_date": "2021-08-31",
+      "mean_m3s": 4.714,
+      "median_m3s": 0.0,
+      "p90_m3s": 10.988,
+      "max_m3s": 513.35,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 593
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 713
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.0,
+          "max_m3s": 0.0,
+          "count": 630
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.049,
+          "max_m3s": 21.563,
+          "count": 651
+        },
+        {
+          "month": 6,
+          "mean_m3s": 1.051,
+          "max_m3s": 133.491,
+          "count": 630
+        },
+        {
+          "month": 7,
+          "mean_m3s": 11.087,
+          "max_m3s": 513.35,
+          "count": 651
+        },
+        {
+          "month": 8,
+          "mean_m3s": 15.725,
+          "max_m3s": 426.304,
+          "count": 651
+        },
+        {
+          "month": 9,
+          "mean_m3s": 14.174,
+          "max_m3s": 418.126,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 13.8,
+          "max_m3s": 443.899,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 0.885,
+          "max_m3s": 35.905,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 0.221,
+          "max_m3s": 14.802,
+          "count": 620
+        }
+      ]
+    },
+    {
+      "station": "Belbahali",
+      "district": "KENDUJHAR",
+      "river": "Baitarani",
+      "basin": "Brahmani and Baitarni",
+      "tributary": "-",
+      "latitude": 21.13777778,
+      "longitude": 86.11638889,
+      "records": 6572,
+      "start_date": "2001-01-01",
+      "end_date": "2019-12-31",
+      "mean_m3s": 15.803,
+      "median_m3s": 0.98,
+      "p90_m3s": 52.41,
+      "max_m3s": 426.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.911,
+          "max_m3s": 29.52,
+          "count": 556
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.812,
+          "max_m3s": 15.92,
+          "count": 508
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.881,
+          "max_m3s": 34.13,
+          "count": 558
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.424,
+          "max_m3s": 8.25,
+          "count": 540
+        },
+        {
+          "month": 5,
+          "mean_m3s": 1.005,
+          "max_m3s": 29.43,
+          "count": 558
+        },
+        {
+          "month": 6,
+          "mean_m3s": 11.126,
+          "max_m3s": 176.77,
+          "count": 540
+        },
+        {
+          "month": 7,
+          "mean_m3s": 33.083,
+          "max_m3s": 389.03,
+          "count": 558
+        },
+        {
+          "month": 8,
+          "mean_m3s": 47.108,
+          "max_m3s": 296.0,
+          "count": 558
+        },
+        {
+          "month": 9,
+          "mean_m3s": 44.406,
+          "max_m3s": 426.0,
+          "count": 540
+        },
+        {
+          "month": 10,
+          "mean_m3s": 32.181,
+          "max_m3s": 426.0,
+          "count": 558
+        },
+        {
+          "month": 11,
+          "mean_m3s": 8.678,
+          "max_m3s": 106.16,
+          "count": 540
+        },
+        {
+          "month": 12,
+          "mean_m3s": 4.771,
+          "max_m3s": 18.44,
+          "count": 558
+        }
+      ]
+    },
+    {
+      "station": "Manitri",
+      "district": "MAYURBHANJ",
+      "river": "Burhabalang",
+      "basin": "Subernarekha",
+      "tributary": "-",
+      "latitude": 21.63305556,
+      "longitude": 86.80555556,
+      "records": 7275,
+      "start_date": "2001-01-01",
+      "end_date": "2021-11-30",
+      "mean_m3s": 18.697,
+      "median_m3s": 3.16,
+      "p90_m3s": 64.9,
+      "max_m3s": 397.48,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 2.013,
+          "max_m3s": 12.48,
+          "count": 651
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.257,
+          "max_m3s": 5.17,
+          "count": 565
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.941,
+          "max_m3s": 5.17,
+          "count": 620
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.683,
+          "max_m3s": 3.24,
+          "count": 570
+        },
+        {
+          "month": 5,
+          "mean_m3s": 2.143,
+          "max_m3s": 75.67,
+          "count": 620
+        },
+        {
+          "month": 6,
+          "mean_m3s": 9.844,
+          "max_m3s": 108.97,
+          "count": 600
+        },
+        {
+          "month": 7,
+          "mean_m3s": 36.641,
+          "max_m3s": 397.48,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 60.034,
+          "max_m3s": 348.79,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 53.806,
+          "max_m3s": 239.54,
+          "count": 600
+        },
+        {
+          "month": 10,
+          "mean_m3s": 37.583,
+          "max_m3s": 397.48,
+          "count": 620
+        },
+        {
+          "month": 11,
+          "mean_m3s": 13.796,
+          "max_m3s": 187.77,
+          "count": 600
+        },
+        {
+          "month": 12,
+          "mean_m3s": 3.383,
+          "max_m3s": 12.72,
+          "count": 589
+        }
+      ]
+    },
+    {
+      "station": "Bisipada",
+      "district": "BALANGIR",
+      "river": "Mahanadi",
+      "basin": "Mahanadi",
+      "tributary": "-",
+      "latitude": 20.39527778,
+      "longitude": 83.22666667,
+      "records": 7182,
+      "start_date": "2001-01-01",
+      "end_date": "2021-08-31",
+      "mean_m3s": 7.213,
+      "median_m3s": 0.31,
+      "p90_m3s": 21.371,
+      "max_m3s": 280.987,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 0.44,
+          "max_m3s": 6.708,
+          "count": 620
+        },
+        {
+          "month": 2,
+          "mean_m3s": 0.132,
+          "max_m3s": 1.82,
+          "count": 564
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.019,
+          "max_m3s": 0.267,
+          "count": 620
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.01,
+          "max_m3s": 0.42,
+          "count": 600
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.058,
+          "max_m3s": 3.832,
+          "count": 620
+        },
+        {
+          "month": 6,
+          "mean_m3s": 1.349,
+          "max_m3s": 83.271,
+          "count": 600
+        },
+        {
+          "month": 7,
+          "mean_m3s": 11.18,
+          "max_m3s": 155.65,
+          "count": 620
+        },
+        {
+          "month": 8,
+          "mean_m3s": 30.648,
+          "max_m3s": 243.371,
+          "count": 620
+        },
+        {
+          "month": 9,
+          "mean_m3s": 28.964,
+          "max_m3s": 280.987,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 10.138,
+          "max_m3s": 104.35,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 2.547,
+          "max_m3s": 15.119,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 1.232,
+          "max_m3s": 10.21,
+          "count": 589
+        }
+      ]
+    },
+    {
+      "station": "Mohana",
+      "district": "GAJAPATI",
+      "river": "Vamsadhara",
+      "basin": "East flowing rivers between Mahanadi and Pennar",
+      "tributary": "-",
+      "latitude": 19.41138889,
+      "longitude": 84.27666667,
+      "records": 6940,
+      "start_date": "2001-01-01",
+      "end_date": "2020-12-31",
+      "mean_m3s": 2.033,
+      "median_m3s": 1.298,
+      "p90_m3s": 3.56,
+      "max_m3s": 65.0,
+      "recent_2024_2025_mean_m3s": null,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_m3s": 1.219,
+          "max_m3s": 2.913,
+          "count": 589
+        },
+        {
+          "month": 2,
+          "mean_m3s": 1.077,
+          "max_m3s": 2.55,
+          "count": 537
+        },
+        {
+          "month": 3,
+          "mean_m3s": 0.855,
+          "max_m3s": 1.89,
+          "count": 589
+        },
+        {
+          "month": 4,
+          "mean_m3s": 0.88,
+          "max_m3s": 10.21,
+          "count": 570
+        },
+        {
+          "month": 5,
+          "mean_m3s": 0.845,
+          "max_m3s": 3.673,
+          "count": 589
+        },
+        {
+          "month": 6,
+          "mean_m3s": 1.5,
+          "max_m3s": 16.988,
+          "count": 570
+        },
+        {
+          "month": 7,
+          "mean_m3s": 2.422,
+          "max_m3s": 18.894,
+          "count": 589
+        },
+        {
+          "month": 8,
+          "mean_m3s": 3.128,
+          "max_m3s": 45.738,
+          "count": 589
+        },
+        {
+          "month": 9,
+          "mean_m3s": 5.01,
+          "max_m3s": 55.328,
+          "count": 570
+        },
+        {
+          "month": 10,
+          "mean_m3s": 3.83,
+          "max_m3s": 65.0,
+          "count": 589
+        },
+        {
+          "month": 11,
+          "mean_m3s": 1.953,
+          "max_m3s": 7.719,
+          "count": 570
+        },
+        {
+          "month": 12,
+          "mean_m3s": 1.633,
+          "max_m3s": 8.61,
+          "count": 589
+        }
+      ]
+    }
+  ]
+}

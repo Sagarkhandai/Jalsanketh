@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #101310;
+  --color-sidebar: #141a14;
+  --color-surface: #19221a;
+  --color-surface-elevated: #29382b;
+  --color-accent: #819a73;
+  --color-accent-interactive: #bbd0a8;
+  --color-ivory: #edece3;
+  --color-sage-muted: #a0aa9c;
+  --color-luxury: #c7b795;
+
+  --color-status-nominal: #819a73;
+  --color-status-moderate: #c7b795;
+  --color-status-elevated: #c88d55;
+  --color-status-critical: #b85a4a;
+
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #101310;
+    color: #edece3;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior: none;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #101310;
+}
+::-webkit-scrollbar-thumb {
+  background: #29382b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4e3c;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-matte {
+  background-color: #19221a;
+  border: 1px solid rgba(160, 170, 156, 0.14);
+}
+
+.surface-elevated {
+  background-color: #29382b;
+  border: 1px solid rgba(187, 208, 168, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "source": "National Water Data Portal (NWDP) \u2014 Odisha 6-Hourly Groundwater Telemetry",
+  "units": "meter (depth to water level)",
+  "station_count": 6,
+  "valid_records": 74854,
+  "start_date": "2022-12-23",
+  "end_date": "2025-02-06",
+  "stations": [
+    {
+      "station": "Haladia-Talabasta Road Bridge",
+      "district": "CUTTACK",
+      "basin": "-",
+      "latitude": 20.429863,
+      "longitude": 85.601158,
+      "rl_msl_m": null,
+      "records": 13147,
+      "start_date": "2023-01-07",
+      "end_date": "2025-02-06",
+      "mean_depth_m": 19.483,
+      "min_depth_m": 17.825,
+      "max_depth_m": 59.686,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 18.328,
+          "min_depth_m": 17.975,
+          "max_depth_m": 33.853,
+          "count": 1533
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 18.372,
+          "min_depth_m": 18.108,
+          "max_depth_m": 18.561,
+          "count": 494
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 18.26,
+          "min_depth_m": 17.89,
+          "max_depth_m": 18.701,
+          "count": 1484
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 18.322,
+          "min_depth_m": 17.825,
+          "max_depth_m": 18.706,
+          "count": 1363
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 18.488,
+          "min_depth_m": 17.945,
+          "max_depth_m": 33.8,
+          "count": 994
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 18.548,
+          "min_depth_m": 17.99,
+          "max_depth_m": 33.799,
+          "count": 708
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 20.174,
+          "min_depth_m": 18.232,
+          "max_depth_m": 24.919,
+          "count": 690
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 26.917,
+          "min_depth_m": 19.882,
+          "max_depth_m": 59.686,
+          "count": 694
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 22.246,
+          "min_depth_m": 19.823,
+          "max_depth_m": 34.557,
+          "count": 1333
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 20.288,
+          "min_depth_m": 18.885,
+          "max_depth_m": 33.873,
+          "count": 1132
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 18.642,
+          "min_depth_m": 17.934,
+          "max_depth_m": 34.761,
+          "count": 1315
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 18.236,
+          "min_depth_m": 17.926,
+          "max_depth_m": 18.713,
+          "count": 1407
+        }
+      ]
+    },
+    {
+      "station": "Kaptipada Bridge",
+      "district": "MAYURBHANJ",
+      "basin": "-",
+      "latitude": 21.515091,
+      "longitude": 86.537238,
+      "rl_msl_m": null,
+      "records": 12657,
+      "start_date": "2022-12-24",
+      "end_date": "2025-01-10",
+      "mean_depth_m": 40.789,
+      "min_depth_m": 7.287,
+      "max_depth_m": 62.419,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 41.067,
+          "min_depth_m": 39.525,
+          "max_depth_m": 43.801,
+          "count": 1535
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 40.291,
+          "min_depth_m": 39.461,
+          "max_depth_m": 43.774,
+          "count": 1267
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 40.307,
+          "min_depth_m": 39.437,
+          "max_depth_m": 43.715,
+          "count": 1484
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 40.114,
+          "min_depth_m": 39.37,
+          "max_depth_m": 43.674,
+          "count": 1367
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 40.934,
+          "min_depth_m": 39.431,
+          "max_depth_m": 43.66,
+          "count": 628
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 40.059,
+          "min_depth_m": 39.464,
+          "max_depth_m": 43.65,
+          "count": 718
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 41.265,
+          "min_depth_m": 39.545,
+          "max_depth_m": 43.642,
+          "count": 861
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 41.664,
+          "min_depth_m": 15.021,
+          "max_depth_m": 45.928,
+          "count": 1072
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 42.091,
+          "min_depth_m": 39.747,
+          "max_depth_m": 43.658,
+          "count": 1160
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 42.806,
+          "min_depth_m": 39.799,
+          "max_depth_m": 43.675,
+          "count": 746
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 39.899,
+          "min_depth_m": 39.611,
+          "max_depth_m": 43.681,
+          "count": 566
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 39.525,
+          "min_depth_m": 7.287,
+          "max_depth_m": 62.419,
+          "count": 1253
+        }
+      ]
+    },
+    {
+      "station": "Kathapal Setu",
+      "district": "Baleshwar",
+      "basin": "-",
+      "latitude": 21.571979,
+      "longitude": 86.771184,
+      "rl_msl_m": null,
+      "records": 11339,
+      "start_date": "2022-12-24",
+      "end_date": "2025-01-08",
+      "mean_depth_m": 8.539,
+      "min_depth_m": 2.117,
+      "max_depth_m": 16.94,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 8.373,
+          "min_depth_m": 8.119,
+          "max_depth_m": 8.517,
+          "count": 1534
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 8.313,
+          "min_depth_m": 8.121,
+          "max_depth_m": 8.451,
+          "count": 1267
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 8.34,
+          "min_depth_m": 8.12,
+          "max_depth_m": 11.034,
+          "count": 1479
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 8.204,
+          "min_depth_m": 7.913,
+          "max_depth_m": 8.383,
+          "count": 1363
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 8.475,
+          "min_depth_m": 7.871,
+          "max_depth_m": 16.94,
+          "count": 990
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 8.154,
+          "min_depth_m": 7.938,
+          "max_depth_m": 8.413,
+          "count": 709
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 8.653,
+          "min_depth_m": 8.192,
+          "max_depth_m": 10.946,
+          "count": 684
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 9.118,
+          "min_depth_m": 8.72,
+          "max_depth_m": 10.984,
+          "count": 592
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 9.698,
+          "min_depth_m": 8.688,
+          "max_depth_m": 11.988,
+          "count": 695
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 9.243,
+          "min_depth_m": 8.661,
+          "max_depth_m": 14.26,
+          "count": 715
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 8.719,
+          "min_depth_m": 8.429,
+          "max_depth_m": 9.154,
+          "count": 584
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 8.255,
+          "min_depth_m": 2.117,
+          "max_depth_m": 8.913,
+          "count": 727
+        }
+      ]
+    },
+    {
+      "station": "Netaji Subash Chandra Bose Setu (Belview)",
+      "district": "CUTTACK",
+      "basin": "-",
+      "latitude": 20.441111,
+      "longitude": 85.848056,
+      "rl_msl_m": null,
+      "records": 12027,
+      "start_date": "2022-12-31",
+      "end_date": "2025-01-10",
+      "mean_depth_m": 17.073,
+      "min_depth_m": 14.21,
+      "max_depth_m": 82.114,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 15.856,
+          "min_depth_m": 14.21,
+          "max_depth_m": 17.112,
+          "count": 1541
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 18.667,
+          "min_depth_m": 16.837,
+          "max_depth_m": 82.109,
+          "count": 621
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 17.688,
+          "min_depth_m": 16.715,
+          "max_depth_m": 82.114,
+          "count": 1485
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 17.095,
+          "min_depth_m": 16.727,
+          "max_depth_m": 17.529,
+          "count": 1354
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 17.033,
+          "min_depth_m": 16.712,
+          "max_depth_m": 17.664,
+          "count": 1002
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 16.965,
+          "min_depth_m": 16.671,
+          "max_depth_m": 17.208,
+          "count": 711
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 17.16,
+          "min_depth_m": 16.679,
+          "max_depth_m": 19.652,
+          "count": 686
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 18.266,
+          "min_depth_m": 17.023,
+          "max_depth_m": 19.929,
+          "count": 712
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 18.262,
+          "min_depth_m": 16.839,
+          "max_depth_m": 21.717,
+          "count": 563
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 16.699,
+          "min_depth_m": 16.228,
+          "max_depth_m": 43.752,
+          "count": 624
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 16.621,
+          "min_depth_m": 16.071,
+          "max_depth_m": 17.112,
+          "count": 1314
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 16.587,
+          "min_depth_m": 14.399,
+          "max_depth_m": 29.79,
+          "count": 1414
+        }
+      ]
+    },
+    {
+      "station": "Sunei Dam",
+      "district": "MAYURBHANJ",
+      "basin": "-",
+      "latitude": 21.452495,
+      "longitude": 86.462029,
+      "rl_msl_m": null,
+      "records": 15109,
+      "start_date": "2022-12-23",
+      "end_date": "2025-01-10",
+      "mean_depth_m": 81.039,
+      "min_depth_m": 0.0,
+      "max_depth_m": 84.938,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 81.359,
+          "min_depth_m": 80.549,
+          "max_depth_m": 84.556,
+          "count": 1548
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 80.659,
+          "min_depth_m": 79.96,
+          "max_depth_m": 81.263,
+          "count": 1268
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 80.134,
+          "min_depth_m": 79.77,
+          "max_depth_m": 80.739,
+          "count": 1482
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 79.776,
+          "min_depth_m": 78.972,
+          "max_depth_m": 80.276,
+          "count": 1347
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 79.016,
+          "min_depth_m": 78.502,
+          "max_depth_m": 79.94,
+          "count": 996
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 78.463,
+          "min_depth_m": 78.313,
+          "max_depth_m": 79.577,
+          "count": 714
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 78.34,
+          "min_depth_m": 76.335,
+          "max_depth_m": 83.982,
+          "count": 866
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 79.906,
+          "min_depth_m": 76.072,
+          "max_depth_m": 84.334,
+          "count": 1294
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 82.574,
+          "min_depth_m": 78.785,
+          "max_depth_m": 84.339,
+          "count": 1339
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 83.579,
+          "min_depth_m": 82.158,
+          "max_depth_m": 84.655,
+          "count": 1426
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 83.018,
+          "min_depth_m": 81.198,
+          "max_depth_m": 84.938,
+          "count": 1284
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 82.632,
+          "min_depth_m": 0.0,
+          "max_depth_m": 84.823,
+          "count": 1545
+        }
+      ]
+    },
+    {
+      "station": "Udala-Baripada Bridge (near Sunapal)",
+      "district": "MAYURBHANJ",
+      "basin": "-",
+      "latitude": 21.617207,
+      "longitude": 86.585502,
+      "rl_msl_m": null,
+      "records": 10575,
+      "start_date": "2022-12-25",
+      "end_date": "2025-01-10",
+      "mean_depth_m": 20.904,
+      "min_depth_m": 0.066,
+      "max_depth_m": 49.81,
+      "seasonal_profile": [
+        {
+          "month": 1,
+          "mean_depth_m": 21.819,
+          "min_depth_m": 0.082,
+          "max_depth_m": 25.673,
+          "count": 1692
+        },
+        {
+          "month": 2,
+          "mean_depth_m": 20.926,
+          "min_depth_m": 14.243,
+          "max_depth_m": 23.756,
+          "count": 1269
+        },
+        {
+          "month": 3,
+          "mean_depth_m": 21.827,
+          "min_depth_m": 13.885,
+          "max_depth_m": 23.779,
+          "count": 1046
+        },
+        {
+          "month": 4,
+          "mean_depth_m": 23.519,
+          "min_depth_m": 23.355,
+          "max_depth_m": 23.717,
+          "count": 693
+        },
+        {
+          "month": 5,
+          "mean_depth_m": 23.645,
+          "min_depth_m": 23.483,
+          "max_depth_m": 23.969,
+          "count": 277
+        },
+        {
+          "month": 6,
+          "mean_depth_m": 23.432,
+          "min_depth_m": 23.409,
+          "max_depth_m": 23.455,
+          "count": 2
+        },
+        {
+          "month": 7,
+          "mean_depth_m": 24.834,
+          "min_depth_m": 24.259,
+          "max_depth_m": 25.434,
+          "count": 176
+        },
+        {
+          "month": 8,
+          "mean_depth_m": 24.692,
+          "min_depth_m": 11.793,
+          "max_depth_m": 49.81,
+          "count": 787
+        },
+        {
+          "month": 9,
+          "mean_depth_m": 19.491,
+          "min_depth_m": 0.066,
+          "max_depth_m": 34.872,
+          "count": 813
+        },
+        {
+          "month": 10,
+          "mean_depth_m": 13.392,
+          "min_depth_m": 0.07,
+          "max_depth_m": 37.044,
+          "count": 975
+        },
+        {
+          "month": 11,
+          "mean_depth_m": 18.623,
+          "min_depth_m": 0.067,
+          "max_depth_m": 37.942,
+          "count": 1278
+        },
+        {
+          "month": 12,
+          "mean_depth_m": 22.558,
+          "min_depth_m": 16.482,
+          "max_depth_m": 43.753,
+          "count": 1567
+        }
+      ]
+    }
+  ]
+}

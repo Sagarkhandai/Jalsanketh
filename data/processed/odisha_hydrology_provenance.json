@@ -1,0 +1,23 @@
+{
+  "river_discharge": {
+    "file": "river_discharge_manual_daily_odisha_od_2001_2025.csv",
+    "sha256": "2b497dfceb1df30a167fceff4375e6a8701c916057068a4ebe1719b394a3712d",
+    "raw_rows": 265513,
+    "valid_rows": 265513,
+    "stations": 42,
+    "units": "m3/sec",
+    "value_column": "Manual Daily River Water Discharge (m3/sec)",
+    "period": "2001-01-01 to 2021-12-31"
+  },
+  "groundwater": {
+    "file": "gwl_tel_6_hourly_odisha_od_2021_2025.csv",
+    "sha256": "052b123abfb993019320a0a5c66a93bb355193be2193be1d889398f6895a7c58",
+    "raw_rows": 74854,
+    "valid_rows": 74854,
+    "stations": 6,
+    "units": "meter",
+    "value_column": "Groundwater Level Telemetry 6 Hourly (meter)",
+    "period": "2022-12-23 to 2025-02-06"
+  },
+  "notes": "Authentic historical hydrological context aggregated from NWDP Odisha files. River discharge and groundwater stations are separate hydrological gauges from the 24 meteorological stations; they provide regional basin context and are not combined into unvalidated flood probability predictions."
+}

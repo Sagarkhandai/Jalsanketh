@@ -1,0 +1,170 @@
+[
+  {
+    "location_id": "OD001",
+    "name": "Barunadihi/Dharuadihi",
+    "latitude": 21.9947,
+    "longitude": 84.2233,
+    "district": "SUNDARGARH"
+  },
+  {
+    "location_id": "OD002",
+    "name": "Basta_2",
+    "latitude": 21.6967,
+    "longitude": 87.0599,
+    "district": "Baleshwar"
+  },
+  {
+    "location_id": "OD003",
+    "name": "Belbahali_1",
+    "latitude": 21.160833,
+    "longitude": 86.120556,
+    "district": "KENDUJHAR"
+  },
+  {
+    "location_id": "OD004",
+    "name": "Chandrapur_2",
+    "latitude": 19.598612,
+    "longitude": 83.881911,
+    "district": "RAYAGADA"
+  },
+  {
+    "location_id": "OD005",
+    "name": "Dasarathpur_1",
+    "latitude": 20.831141,
+    "longitude": 86.451442,
+    "district": "JAJAPUR"
+  },
+  {
+    "location_id": "OD006",
+    "name": "Deogaon/ Dhamanmunda",
+    "latitude": 21.372478,
+    "longitude": 83.5695,
+    "district": "BARGARH"
+  },
+  {
+    "location_id": "OD007",
+    "name": "Ganjam_1",
+    "latitude": 19.382405,
+    "longitude": 85.071215,
+    "district": "GANJAM"
+  },
+  {
+    "location_id": "OD008",
+    "name": "Hatibari_1",
+    "latitude": 21.7885,
+    "longitude": 85.7897,
+    "district": "KENDUJHAR"
+  },
+  {
+    "location_id": "OD009",
+    "name": "Kadaligarh_1",
+    "latitude": 20.954618,
+    "longitude": 84.311487,
+    "district": "SAMBALPUR"
+  },
+  {
+    "location_id": "OD010",
+    "name": "Kaniha_1",
+    "latitude": 21.093075,
+    "longitude": 85.057357,
+    "district": "ANUGUL"
+  },
+  {
+    "location_id": "OD011",
+    "name": "Kasipur_1",
+    "latitude": 19.357982,
+    "longitude": 83.110129,
+    "district": "RAYAGADA"
+  },
+  {
+    "location_id": "OD012",
+    "name": "Kelo_1",
+    "latitude": 21.733698,
+    "longitude": 83.518177,
+    "district": "JHARSUGUDA"
+  },
+  {
+    "location_id": "OD013",
+    "name": "Khalikote",
+    "latitude": 19.60782,
+    "longitude": 85.076857,
+    "district": "GANJAM"
+  },
+  {
+    "location_id": "OD014",
+    "name": "Khanditar_1",
+    "latitude": 20.854241,
+    "longitude": 86.204687,
+    "district": "JAJAPUR"
+  },
+  {
+    "location_id": "OD015",
+    "name": "Koira_1",
+    "latitude": 21.90886,
+    "longitude": 85.252849,
+    "district": "SUNDARGARH"
+  },
+  {
+    "location_id": "OD016",
+    "name": "Malaguni Bridge/ Mandakini Barrage",
+    "latitude": 20.025355,
+    "longitude": 85.521241,
+    "district": "KHORDHA"
+  },
+  {
+    "location_id": "OD017",
+    "name": "Maneswar_1",
+    "latitude": 21.405384,
+    "longitude": 83.986172,
+    "district": "SAMBALPUR"
+  },
+  {
+    "location_id": "OD018",
+    "name": "Morada_1",
+    "latitude": 21.850405,
+    "longitude": 86.938393,
+    "district": "MAYURBHANJ"
+  },
+  {
+    "location_id": "OD019",
+    "name": "Nandighar",
+    "latitude": 19.6522,
+    "longitude": 84.597301,
+    "district": "GANJAM"
+  },
+  {
+    "location_id": "OD020",
+    "name": "Raighar",
+    "latitude": 19.8864,
+    "longitude": 82.0727,
+    "district": "Nabarangapur"
+  },
+  {
+    "location_id": "OD021",
+    "name": "Ramanaguda_1",
+    "latitude": 19.212206,
+    "longitude": 83.672554,
+    "district": "RAYAGADA"
+  },
+  {
+    "location_id": "OD022",
+    "name": "Sagjuri / Hariharjore dam site",
+    "latitude": 21.039993,
+    "longitude": 84.007206,
+    "district": "SONAPUR"
+  },
+  {
+    "location_id": "OD023",
+    "name": "Tangi_1",
+    "latitude": 20.56,
+    "longitude": 85.992778,
+    "district": "CUTTACK"
+  },
+  {
+    "location_id": "OD024",
+    "name": "Titilagarh",
+    "latitude": 20.280168,
+    "longitude": 83.152988,
+    "district": "BALANGIR"
+  }
+]

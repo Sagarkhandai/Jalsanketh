@@ -1,0 +1,2 @@
+# Inactive upstream archive
+Original files are preserved for reference only. These scripts are not supported application entry points, and original tests and reports describe the prior synthetic-data implementation. Do not execute or use the old metrics for real forecasts. The serialized synthetic model was deliberately not copied into this deliverable. The original uploaded ZIP remains unchanged. The upstream repository did not include a LICENSE.

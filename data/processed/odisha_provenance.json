@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "temperature": {
+      "file": "temprature_tel_hr_odisha_od_2021_2025.csv",
+      "raw_rows": 441064,
+      "conflicting_rows_excluded": 1872,
+      "usable_station_days": 6284,
+      "sha256": "9b1e168eb35937a75bfa3362b0c54899d742f4bf182244fdc1bff3987a8ce5aa",
+      "value_column": "Air Temperature Telemetry Hourly (\u00baC)"
+    },
+    "humidity": {
+      "file": "humid_tel_hr_odisha_od_2021_2025.csv",
+      "raw_rows": 406967,
+      "conflicting_rows_excluded": 1424,
+      "usable_station_days": 4972,
+      "sha256": "c15c862b1e0ea8bc6c6313d27c8ec7ee936084a287c2cb6499c7574bba7ab6ae",
+      "value_column": "Telemetry Hourly Relative Humidity (%)"
+    },
+    "wind_speed": {
+      "file": "wind_speed_tel_hr_odisha_od_1970_2025.csv",
+      "raw_rows": 475347,
+      "conflicting_rows_excluded": 1640,
+      "usable_station_days": 7201,
+      "sha256": "d17324e6236209e5b8b2e670334426b8a4eaa56b5878eab8d66a49382020d12d",
+      "value_column": "Telemetry Hourly Wind Speed (Km/Hr)"
+    },
+    "wind_direction": {
+      "file": "wind_direction_tel_hr_odisha_od_1970_2025.csv",
+      "raw_rows": 475131,
+      "conflicting_rows_excluded": 1472,
+      "usable_station_days": 7202,
+      "sha256": "5ec5e7241d3b63fa238e586175a14a7779f0fdee62ae9269875ea7081267a3ea",
+      "value_column": "Telemetry Hourly Wind Direction (Degree)"
+    },
+    "solar": {
+      "file": "solar_rediation_tel_hr_odisha_od_2021_2025.csv",
+      "raw_rows": 414736,
+      "conflicting_rows_excluded": 1206,
+      "usable_station_days": 5921,
+      "sha256": "c2099a8580f8465958897b68bba9501e9b55f542c1503e176671e73b44d6638a",
+      "value_column": "Solar Radiation (Watt/m2)"
+    }
+  },
+  "target": {
+    "file": "RF25_ind2025_rfp25.nc",
+    "sha256": "7d03cd397ebb1d7209ffae947d3965113643e1f30023cca657f0aa2c800af035",
+    "source": "IMD 0.25-degree daily gauge-based gridded rainfall",
+    "units": "mm",
+    "convention": "Assume date labels 24 hours ending 08:30 IST; verify against IMD product metadata."
+  },
+  "availability": "Acquisition times treated as observation times in IST; historical publication/receipt times unknown. 2.5-hour cutoff buffer is an assumption, not proof of operational availability. Retrospective research only.",
+  "features": "Past station measurements only; pressure not overlapping; raw NWDP rain excluded because interval vs cumulative semantics and zero omission unresolved. No archive-derived rainfall lag in primary model.",
+  "rows": 4759,
+  "positive": 14,
+  "stations": 24
+}

@@ -1,0 +1,201 @@
+{
+  "status": "trained_retrospective_research",
+  "threshold_mm": 64.5,
+  "features": [
+    "Latitude",
+    "Longitude",
+    "temperature_mean",
+    "temperature_min",
+    "temperature_max",
+    "humidity_mean",
+    "humidity_min",
+    "humidity_max",
+    "wind_speed_mean",
+    "wind_speed_min",
+    "wind_speed_max",
+    "wind_sin",
+    "wind_cos",
+    "solar_mean",
+    "solar_min",
+    "solar_max",
+    "season_sin",
+    "season_cos"
+  ],
+  "partitions": {
+    "train": {
+      "rows": 2827,
+      "positive": 6,
+      "start": "2025-01-01",
+      "end": "2025-06-29"
+    },
+    "validation": {
+      "rows": 780,
+      "positive": 6,
+      "start": "2025-07-01",
+      "end": "2025-08-28"
+    },
+    "test": {
+      "rows": 1136,
+      "positive": 1,
+      "start": "2025-09-02",
+      "end": "2025-12-30"
+    }
+  },
+  "classification": {
+    "selected": "XGBoost",
+    "validation_candidates": {
+      "Dummy prior": {
+        "accuracy": 0.9923076923076923,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "average_precision": 0.007692307692307693,
+        "roc_auc": 0.5,
+        "brier": 0.007664160064100054,
+        "csi": 0.0,
+        "confusion_matrix": {
+          "tn": 774,
+          "fp": 0,
+          "fn": 6,
+          "tp": 0
+        },
+        "threshold": 0.5
+      },
+      "Logistic regression": {
+        "accuracy": 0.23205128205128206,
+        "precision": 0.009917355371900827,
+        "recall": 1.0,
+        "f1": 0.019639934533551555,
+        "average_precision": 0.006971373134780235,
+        "roc_auc": 0.39168819982773473,
+        "brier": 0.5387192657514103,
+        "csi": 0.009917355371900827,
+        "confusion_matrix": {
+          "tn": 175,
+          "fp": 599,
+          "fn": 0,
+          "tp": 6
+        },
+        "threshold": 0.09014297831737808
+      },
+      "Random forest": {
+        "accuracy": 0.982051282051282,
+        "precision": 0.1,
+        "recall": 0.16666666666666666,
+        "f1": 0.125,
+        "average_precision": 0.03170335614257001,
+        "roc_auc": 0.6491171403962102,
+        "brier": 0.014113040252978142,
+        "csi": 0.06666666666666667,
+        "confusion_matrix": {
+          "tn": 765,
+          "fp": 9,
+          "fn": 5,
+          "tp": 1
+        },
+        "threshold": 0.3377187458543879
+      },
+      "XGBoost": {
+        "accuracy": 0.9871794871794872,
+        "precision": 0.16666666666666666,
+        "recall": 0.16666666666666666,
+        "f1": 0.16666666666666666,
+        "average_precision": 0.046319109025074974,
+        "roc_auc": 0.7166236003445305,
+        "brier": 0.019131187349557877,
+        "csi": 0.09090909090909091,
+        "confusion_matrix": {
+          "tn": 769,
+          "fp": 5,
+          "fn": 5,
+          "tp": 1
+        },
+        "threshold": 0.8251441717147827
+      }
+    },
+    "test": {
+      "accuracy": 0.9991197183098591,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.004132231404958678,
+      "roc_auc": 0.7876651982378855,
+      "brier": 0.0009067188948392868,
+      "csi": 0.0,
+      "confusion_matrix": {
+        "tn": 1135,
+        "fp": 0,
+        "fn": 1,
+        "tp": 0
+      },
+      "threshold": 0.8251441717147827
+    },
+    "dummy_test": {
+      "accuracy": 0.9991197183098591,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.0008802816901408451,
+      "roc_auc": 0.5,
+      "brier": 0.0008810496303895215,
+      "csi": 0.0,
+      "confusion_matrix": {
+        "tn": 1135,
+        "fp": 0,
+        "fn": 1,
+        "tp": 0
+      },
+      "threshold": 0.5
+    }
+  },
+  "regression": {
+    "selected": "Ridge",
+    "validation_candidates": {
+      "Dummy mean": {
+        "mae": 8.481938441919725,
+        "rmse": 15.549524420310602
+      },
+      "Dummy median": {
+        "mae": 9.385427362620513,
+        "rmse": 16.997587143452606
+      },
+      "Ridge": {
+        "mae": 10.092713061297454,
+        "rmse": 14.242445272996145
+      },
+      "Random forest": {
+        "mae": 10.43102992011432,
+        "rmse": 14.997310913242595
+      },
+      "XGBoost": {
+        "mae": 10.92242376314428,
+        "rmse": 16.02963153146
+      }
+    },
+    "test": {
+      "mae": 6.254799629835363,
+      "rmse": 9.108394302218604
+    },
+    "dummy_test": {
+      "mae": 4.765544060350684,
+      "rmse": 9.161288288811583
+    },
+    "dummy_median_test": {
+      "mae": 3.0800161234295773,
+      "rmse": 9.6647200993842
+    },
+    "selection_note": "Best learned candidate by validation MAE; compare explicitly against constant baselines. Do not claim improvement if baseline is better."
+  },
+  "limitations": [
+    "Only 2025 targets; single-year split and one test positive; scores uncalibrated.",
+    "Split calendar dates selected after inspecting dataset coverage and event counts; independent fit/tuning split but not preregistered.",
+    "Station timestamp timezone and receipt latency not verified; gridded date convention assumed. Retrospective evaluation, not operational validation.",
+    "Pressure and trustworthy historical rainfall lags unavailable; no verified flood labels or terrain."
+  ],
+  "versions": {
+    "sklearn": "1.8.0",
+    "xgboost": "3.1.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

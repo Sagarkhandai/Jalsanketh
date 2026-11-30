@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>JAL-SANKETH • Operational Command Center • Geospatial Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #070B10;
+        color: #D7E4F5;
+        font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+        overscroll-behavior: none;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #080B10; }
+    ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace; }
+    .clip-hud { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+    .hairline-b { border-bottom: 1px solid rgba(37, 49, 64, 0.7); }
+    .hairline-r { border-right: 1px solid rgba(37, 49, 64, 0.7); }
+    .hairline-l { border-left: 1px solid rgba(37, 49, 64, 0.7); }
+    .hairline-t { border-top: 1px solid rgba(37, 49, 64, 0.7); }
+    .hairline { border: 1px solid rgba(37, 49, 64, 0.75); }
+    .glass-slate {
+      background: rgba(11, 16, 23, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .grid-lines {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(37, 49, 64, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 49, 64, 0.18) 1px, transparent 1px);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#1f2b38",
+            "surface-tint": "#58d6f1",
+            "surface-sidebar": "#090D13",
+            "risk-low": "#35C98B",
+            "secondary": "#44e2cd",
+            "text-secondary": "#8D9AAA",
+            "surface-elevated": "#0D131C",
+            "surface-secondary": "#131B26",
+            "text-muted": "#586677",
+            "outline": "#869396",
+            "background": "#070B10",
+            "text-primary": "#F0F4F8",
+            "risk-moderate": "#EAB54F",
+            "primary": "#48CAE4",
+            "primary-bright": "#72E6FF",
+            "surface-variant": "#222D3B",
+            "surface-container-lowest": "#04070B",
+            "error": "#ffb4ab",
+            "risk-critical": "#EF5350",
+            "risk-high": "#F28C45",
+            "border-subtle": "#1E2A38"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#070B10] text-text-primary antialiased selection:bg-primary/20 selection:text-primary h-screen w-screen overflow-hidden flex">
+<!-- ========================================================================= -->
+<!-- 1. LEFT WORKSTATION NAVIGATION ARCHITECTURE (Palantir/NASA Style)        -->
+<!-- ========================================================================= -->
+<aside class="w-[230px] flex-shrink-0 h-full bg-[#080C12] hairline-r flex flex-col justify-between select-none z-40">
+<div class="flex flex-col h-full">
+<!-- System Brand & Sector Classification -->
+<div class="h-14 px-3.5 hairline-b flex items-center gap-2.5 bg-[#080C12]">
+<div class="w-7 h-7 rounded border border-primary/40 bg-primary/10 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+</svg>
+<span class="absolute bottom-0 right-0 w-1.5 h-1.5 bg-primary"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-semibold text-[13px] tracking-tight text-text-primary uppercase font-mono">JAL-SANKETH</span>
+<span class="px-1 py-0.2 rounded bg-primary/15 text-primary text-[9px] font-mono font-medium">v3.4</span>
+</div>
+<span class="text-[10px] text-text-muted mono truncate">ODISHA • SIH26071</span>
+</div>
+</div>
+<!-- Station / Navigation Groups -->
+<div class="overflow-y-auto px-2 py-3 space-y-4 flex-1">
+<!-- Group 1: Workspace -->
+<div>
+<div class="px-2 pb-1 text-[10px] mono uppercase tracking-wider text-text-muted font-medium flex items-center justify-between">
+<span>Workspace</span>
+<span class="text-[9px] text-primary/60">LIVE</span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm bg-[#131D2A] text-primary border-l-2 border-primary text-[12px] font-medium transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">terminal</span>
+<span>Command Center</span>
+</span>
+<span class="text-[10px] mono text-primary/60 bg-primary/10 px-1 rounded">01</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">rainy</span>
+<span>Rainfall Intelligence</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">public</span>
+<span>Geospatial Mesh</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Group 2: Analytics -->
+<div>
+<div class="px-2 pb-1 text-[10px] mono uppercase tracking-wider text-text-muted font-medium">Hydrometric Models</div>
+<nav class="space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">monitoring</span>
+<span>Historical Analytics</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">memory</span>
+<span>Model Calibration</span>
+</span>
+<span class="text-[9px] mono px-1 rounded bg-[#182330] text-text-muted">98.4%</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">dataset</span>
+<span>Telemetry Ingestion</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Group 3: Decision Support -->
+<div>
+<div class="px-2 pb-1 text-[10px] mono uppercase tracking-wider text-text-muted font-medium flex items-center justify-between">
+<span>Decision Support</span>
+<span class="w-1.5 h-1.5 rounded-full bg-risk-critical animate-ping"></span>
+</div>
+<nav class="space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-risk-high">tsunami</span>
+<span>Flood Inundation</span>
+</span>
+<span class="text-[9px] mono px-1 rounded bg-risk-high/15 text-risk-high">WARN</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">notification_important</span>
+<span>Early Warnings</span>
+</span>
+<span class="text-[9px] mono px-1 rounded bg-risk-critical/15 text-risk-critical">3 Active</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>What-If Simulator</span>
+</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">contact_emergency</span>
+<span>Emergency Sluices</span>
+</span>
+</a>
+</nav>
+</div>
+<!-- Group 4: System Telemetry Status -->
+<div>
+<div class="px-2 pb-1 text-[10px] mono uppercase tracking-wider text-text-muted font-medium">Nodes &amp; Network</div>
+<nav class="space-y-0.5">
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">dns</span>
+<span>IMD GeoSync</span>
+</span>
+<span class="text-[9px] mono text-risk-low">SYNCED</span>
+</a>
+<a class="flex items-center justify-between px-2.5 py-1.5 rounded-sm text-text-secondary hover:text-text-primary hover:bg-[#0E1520] text-[12px] transition-all" href="#">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+<span>Station Config</span>
+</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Bottom System Telemetry Diagnostics -->
+<div class="p-2.5 hairline-t bg-[#06090E] mono text-[10px] text-text-muted space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-risk-low animate-pulse"></span>
+<span>FastAPI GeoMesh</span>
+</span>
+<span class="text-[9px] text-primary">v9.2.1</span>
+</div>
+<div class="flex items-center justify-between text-[9px]">
+<span>GRID: IMD 0.25° EPSG:4326</span>
+<span class="text-text-primary">12ms</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 2. CENTRAL WORKSPACE: FULL MAP-FIRST CANVAS WITH DOCKED APPARATUSES       -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex flex-col h-full relative overflow-hidden bg-[#070B10]">
+<!-- Top Global Workstation Ribbon (Hairline Architectural Header) -->
+<header class="h-12 hairline-b bg-[#080C12]/95 backdrop-blur-md px-4 flex items-center justify-between z-30 select-none">
+<div class="flex items-center gap-4 min-w-0">
+<!-- Breadcrumb / Station Focus -->
+<div class="flex items-center gap-2 mono text-[11px] text-text-secondary">
+<span class="text-text-muted">BASIN // </span>
+<span class="text-primary font-medium">MAHANADI DELTA (SECTOR-04)</span>
+<span class="text-border-subtle">/</span>
+<span class="text-text-primary">ODISHA HYDRO-MET ENSEMBLE</span>
+</div>
+<div class="h-3 w-px bg-border-subtle hidden md:block"></div>
+<!-- IMD Sensor Sync Status -->
+<div class="hidden lg:flex items-center gap-2 mono text-[11px] text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-risk-low"></span>
+<span>NWDP Telemetry: <strong class="text-text-primary font-normal">24/24 Stns Active</strong></span>
+<span class="text-text-muted">•</span>
+<span class="text-text-muted">Next Cycle: <span class="text-text-primary">11m 42s</span></span>
+</div>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex items-center gap-2">
+<!-- Replay Time Indicator -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-[#0D141E] border border-border-subtle mono text-[11px]">
+<span class="material-symbols-outlined text-[14px] text-risk-moderate">history</span>
+<span class="text-text-muted">EVENT:</span>
+<span class="text-risk-moderate font-medium">14-AUG-2023 08:30 IST</span>
+</div>
+<!-- Mode Toggle -->
+<div class="inline-flex p-0.5 rounded bg-[#0A0E15] border border-border-subtle">
+<button class="px-2 py-0.5 rounded text-[11px] mono bg-[#141F2D] text-primary border border-primary/30 font-medium">Live NWP</button>
+<button class="px-2 py-0.5 rounded text-[11px] mono text-text-muted hover:text-text-secondary transition-colors">Replay 2018–24</button>
+</div>
+<!-- Alert Broadcast Button -->
+<button class="flex items-center gap-1.5 px-3 py-1 rounded bg-risk-critical/90 hover:bg-risk-critical text-white mono text-[11px] font-medium shadow-sm transition-all">
+<span class="material-symbols-outlined text-[14px]">cell_tower</span>
+<span>BROADCAST SITREP</span>
+</button>
+</div>
+</header>
+<!-- Operational Telemetry Sensor Strip (Flush Architectural Bar, No Generic Cards) -->
+<div class="hairline-b bg-[#090D14]/90 backdrop-blur-md px-4 py-2 grid grid-cols-2 md:grid-cols-5 divide-x divide-border-subtle/80 z-20">
+<!-- Metric 1: Telemetry Mesh Coverage -->
+<div class="px-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-[10px] mono uppercase text-text-muted">
+<span>AWS Telemetry Mesh</span>
+<span class="text-risk-low font-medium">ONLINE</span>
+</div>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-lg font-bold mono text-text-primary tracking-tight">24<span class="text-text-muted text-xs font-normal">/24</span></span>
+<span class="text-[10px] mono text-risk-low">0 Packet Loss</span>
+</div>
+<div class="w-full bg-[#111923] h-0.5 rounded-full overflow-hidden mt-1">
+<div class="bg-risk-low h-full w-full"></div>
+</div>
+</div>
+<!-- Metric 2: Peak Point Hazard Precipitation -->
+<div class="px-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-[10px] mono uppercase text-text-muted">
+<span>Max 24h Accumulation</span>
+<span class="px-1 rounded bg-risk-critical/20 text-risk-critical text-[9px] font-mono">EXTREME</span>
+</div>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-lg font-bold mono text-risk-critical tracking-tight">168.4 <span class="text-xs text-risk-critical/70 font-normal">mm</span></span>
+<span class="text-[10px] mono text-text-muted">Sambalpur (SB-09)</span>
+</div>
+<div class="w-full bg-[#111923] h-0.5 rounded-full overflow-hidden mt-1">
+<div class="bg-risk-critical h-full w-[88%]"></div>
+</div>
+</div>
+<!-- Metric 3: Catchment Mean Infiltration -->
+<div class="px-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-[10px] mono uppercase text-text-muted">
+<span>Catchment Mean Forecast</span>
+<span class="text-primary text-[10px] mono">σ ±26.2</span>
+</div>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-lg font-bold mono text-text-primary tracking-tight">38.6 <span class="text-xs text-text-muted font-normal">mm</span></span>
+<span class="text-[10px] mono text-text-secondary">Delta Catchments</span>
+</div>
+<div class="w-full bg-[#111923] h-0.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-[42%]"></div>
+</div>
+</div>
+<!-- Metric 4: Severe Precipitation Spatial Risk -->
+<div class="px-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-[10px] mono uppercase text-text-muted">
+<span>High-Risk Dist. Buffer</span>
+<span class="px-1 rounded bg-risk-high/20 text-risk-high text-[9px] font-mono">4 DISTRICTS</span>
+</div>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-lg font-bold mono text-risk-high tracking-tight">86.4<span class="text-xs text-risk-high/70 font-normal">%</span></span>
+<span class="text-[10px] mono text-text-muted">P(Rain &gt; 64.5mm)</span>
+</div>
+<div class="w-full bg-[#111923] h-0.5 rounded-full overflow-hidden mt-1">
+<div class="bg-risk-high h-full w-[86%]"></div>
+</div>
+</div>
+<!-- Metric 5: Emergency Bulletins -->
+<div class="px-3 flex flex-col justify-between">
+<div class="flex items-center justify-between text-[10px] mono uppercase text-text-muted">
+<span>Automated Bulletins</span>
+<span class="text-risk-moderate text-[10px] mono">LEVEL-2</span>
+</div>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-lg font-bold mono text-risk-moderate tracking-tight">03 <span class="text-xs text-text-muted font-normal">Active</span></span>
+<span class="text-[10px] mono text-risk-moderate">Naraj Stage Watch</span>
+</div>
+<div class="w-full bg-[#111923] h-0.5 rounded-full overflow-hidden mt-1">
+<div class="bg-risk-moderate h-full w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- MAIN BODY: IMMERSIVE 3D MAP CANVAS (Full Center Background) + FLOATING INTELLIGENCE PANELS -->
+<div class="flex-1 relative w-full h-full overflow-hidden">
+<!-- ===================================================================== -->
+<!-- 2A. IMMERSIVE MAP-FIRST 3D WEBGL/DECK.GL HYDROMETRIC MESH CANVAS     -->
+<!-- ===================================================================== -->
+<div class="absolute inset-0 w-full h-full bg-[#05080E] select-none overflow-hidden grid-lines" id="deckgl-container">
+<!-- Synthetic 3D Hydrology and Terrain Canvas (SVG Isometric Visualization) -->
+<svg class="w-full h-full cursor-crosshair" id="geo-svg" preserveaspectratio="xMidYMid slice" viewbox="0 0 1200 700">
+<defs>
+<!-- 3D Extrusion Pillar Gradients with Acrylic/Glass Luster -->
+<lineargradient id="pillarSambalpur" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#7F1D1D" stop-opacity="0.95"></stop>
+<stop offset="35%" stop-color="#EF5350" stop-opacity="0.95"></stop>
+<stop offset="70%" stop-color="#DC2626" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#991B1B" stop-opacity="0.95"></stop>
+</lineargradient>
+<lineargradient id="pillarCuttack" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#7C2D12" stop-opacity="0.95"></stop>
+<stop offset="35%" stop-color="#F28C45" stop-opacity="0.95"></stop>
+<stop offset="70%" stop-color="#EA580C" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#9A3412" stop-opacity="0.95"></stop>
+</lineargradient>
+<lineargradient id="pillarBhubaneswar" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#713F12" stop-opacity="0.95"></stop>
+<stop offset="35%" stop-color="#EAB54F" stop-opacity="0.95"></stop>
+<stop offset="70%" stop-color="#CA8A04" stop-opacity="0.85"></stop>
+<stop offset="100%" stop-color="#854D0E" stop-opacity="0.95"></stop>
+</lineargradient>
+<lineargradient id="pillarTeal" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0E4A56" stop-opacity="0.9"></stop>
+<stop offset="35%" stop-color="#48CAE4" stop-opacity="0.9"></stop>
+<stop offset="70%" stop-color="#0284C7" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#0369A1" stop-opacity="0.9"></stop>
+</lineargradient>
+<lineargradient id="pillarGreen" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#064E3B" stop-opacity="0.9"></stop>
+<stop offset="35%" stop-color="#35C98B" stop-opacity="0.9"></stop>
+<stop offset="70%" stop-color="#059669" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#047857" stop-opacity="0.9"></stop>
+</lineargradient>
+<!-- Bathymetric Water Falloff -->
+<radialgradient cx="85%" cy="80%" id="bayOfBengal" r="70%">
+<stop offset="0%" stop-color="#081827" stop-opacity="0.9"></stop>
+<stop offset="50%" stop-color="#05101C" stop-opacity="0.95"></stop>
+<stop offset="100%" stop-color="#03070E" stop-opacity="1"></stop>
+</radialgradient>
+<radialgradient cx="50%" cy="50%" id="reservoirWater" r="50%">
+<stop offset="0%" stop-color="#00667C" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#082A38" stop-opacity="0.95"></stop>
+</radialgradient>
+</defs>
+<!-- Bay of Bengal Deep Bathymetric Shelf -->
+<path d="M 680,700 Q 820,520 900,380 T 1200,160 L 1200,700 Z" fill="url(#bayOfBengal)"></path>
+<path d="M 680,700 Q 820,520 900,380 T 1200,160" fill="none" opacity="0.45" stroke="#2DD4BF" stroke-dasharray="8,4" stroke-width="1.5"></path>
+<text fill="#1E3A5F" font-family="JetBrains Mono" font-size="11" letter-spacing="0.2em" x="960" y="580">BAY OF BENGAL (EPSG:4326)</text>
+<!-- Range Distance Rings Centered on Sambalpur (Hydrologic Focus SB-09) -->
+<g opacity="0.28" transform="translate(320, 260)">
+<ellipse fill="none" rx="90" ry="48" stroke="#48CAE4" stroke-dasharray="3,3" stroke-width="0.8"></ellipse>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="8" x="80" y="8">50 KM</text>
+<ellipse fill="none" rx="180" ry="96" stroke="#48CAE4" stroke-dasharray="3,3" stroke-width="0.8"></ellipse>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="8" x="165" y="12">100 KM</text>
+<ellipse fill="none" rx="280" ry="148" stroke="#48CAE4" stroke-dasharray="4,4" stroke-width="0.8"></ellipse>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="8" x="260" y="16">150 KM RADAR EXTENT</text>
+</g>
+<!-- Hypsometric Elevation Contour Rings (Eastern Ghats & Western Highlands) -->
+<g fill="none" opacity="0.65" stroke="#1C2836" stroke-width="0.9">
+<path d="M 140,360 Q 240,280 320,310 T 450,440 Q 360,530 250,560 Z"></path>
+<path d="M 180,390 Q 260,320 330,340 T 420,460 Q 340,510 260,530 Z" stroke="#223347"></path>
+<path d="M 380,180 Q 480,140 580,170 T 700,240 Q 620,310 500,290 Z"></path>
+<path d="M 420,200 Q 500,165 570,190 T 670,250 Q 590,295 490,270 Z" stroke="#223347"></path>
+</g>
+<!-- District Administrative Boundaries (Iso-Boundary Matrix) -->
+<g fill="none" stroke="#1C2837" stroke-dasharray="4,2" stroke-width="1.1">
+<!-- Sundargarh & Sambalpur Sector -->
+<polygon points="210,130 330,120 370,220 280,280 180,220"></polygon>
+<text fill="#2E4259" font-family="JetBrains Mono" font-size="9" opacity="0.7" x="250" y="170">SUNDARGARH</text>
+<!-- Sambalpur / Bargarh -->
+<polygon points="280,280 370,220 460,260 430,360 310,380"></polygon>
+<text fill="#3D5673" font-family="JetBrains Mono" font-size="9" opacity="0.8" x="330" y="320">SAMBALPUR DIST</text>
+<!-- Keonjhar / Mayurbhanj -->
+<polygon points="460,110 610,90 690,160 590,230 470,190"></polygon>
+<text fill="#2E4259" font-family="JetBrains Mono" font-size="9" opacity="0.7" x="530" y="145">MAYURBHANJ</text>
+<!-- Cuttack / Coastal Alluvium Delta -->
+<polygon points="650,300 780,290 840,380 740,430 630,390"></polygon>
+<text fill="#3D5673" font-family="JetBrains Mono" font-size="9" opacity="0.8" x="700" y="360">CUTTACK DELTA</text>
+<!-- Puri / Khordha -->
+<polygon points="740,430 840,380 890,460 790,520 710,480"></polygon>
+<text fill="#2E4259" font-family="JetBrains Mono" font-size="9" opacity="0.7" x="765" y="470">PURI / KHORDHA</text>
+<!-- Ganjam / Koraput -->
+<polygon points="280,480 430,460 480,620 320,660 210,560"></polygon>
+<text fill="#2E4259" font-family="JetBrains Mono" font-size="9" opacity="0.7" x="310" y="580">KORAPUT HIGHLAND</text>
+</g>
+<!-- Intricate Vector River Hydrology Network -->
+<!-- Mahanadi Main Trunk (2-3px glowing cyan/blue) -->
+<g>
+<path d="M 120,240 Q 220,250 310,262 T 510,310 Q 640,335 730,350 T 890,380 L 930,390" fill="none" opacity="0.95" stroke="#48CAE4" stroke-linecap="round" stroke-width="2.6"></path>
+<!-- Mahanadi Distributary Branches (Delta Apex Naraj) -->
+<path d="M 730,350 Q 800,375 870,410 T 940,440" fill="none" opacity="0.85" stroke="#38BDF8" stroke-width="1.6"></path>
+<path d="M 760,360 Q 830,395 890,460" fill="none" opacity="0.8" stroke="#38BDF8" stroke-width="1.3"></path>
+<path d="M 710,345 Q 810,330 910,335" fill="none" opacity="0.8" stroke="#38BDF8" stroke-width="1.4"></path>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="10" font-weight="500" letter-spacing="0.08em" x="560" y="300">MAHANADI SYSTEM (RIV-01)</text>
+<!-- Brahmani River Basin -->
+<path d="M 430,80 Q 520,150 630,225 T 840,300 L 920,320" fill="none" opacity="0.85" stroke="#2DD4BF" stroke-linecap="round" stroke-width="1.8"></path>
+<text fill="#2DD4BF" font-family="IBM Plex Mono" font-size="9" opacity="0.8" x="610" y="185">BRAHMANI BASIN</text>
+<!-- Baitarani River -->
+<path d="M 580,60 Q 660,115 740,180 T 890,260" fill="none" opacity="0.75" stroke="#38BDF8" stroke-width="1.4"></path>
+<text fill="#38BDF8" font-family="IBM Plex Mono" font-size="9" opacity="0.7" x="730" y="145">BAITARANI BASIN</text>
+<!-- Rushikulya River (Southern Basin) -->
+<path d="M 440,490 Q 560,510 680,550 T 810,600" fill="none" opacity="0.7" stroke="#2DD4BF" stroke-width="1.2"></path>
+<!-- Hirakud Reservoir Dam Basin -->
+<ellipse cx="320" cy="260" fill="url(#reservoirWater)" rx="34" ry="16" stroke="#48CAE4" stroke-width="1.4"></ellipse>
+<!-- Dam Crest Line -->
+<line stroke="#FFFFFF" stroke-width="2" x1="334" x2="338" y1="248" y2="272"></line>
+<rect fill="#080D14" height="26" opacity="0.95" rx="2" stroke="#253140" width="94" x="345" y="246"></rect>
+<text fill="#F0F4F8" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" x="352" y="258">HIRAKUD CREST</text>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="7.5" x="352" y="268">628.4 / 630.0 FT</text>
+<!-- Chilika Lake Brackish Lagoon Boundary -->
+<path d="M 760,490 C 740,470 730,515 750,545 C 770,575 800,555 810,520 C 805,495 780,480 760,490 Z" fill="#0B2338" opacity="0.85" stroke="#38BDF8" stroke-width="1.2"></path>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="8.5" letter-spacing="0.05em" x="755" y="525">CHILIKA</text>
+</g>
+<!-- ===================================================================== -->
+<!-- 3D EXTRUSION COLUMNS WITH GLASS LUSTER, RANGE PULSES & HUD CALLOUTS   -->
+<!-- ===================================================================== -->
+<!-- 1. Sambalpur Station (SB-09) • HAZARD CRITICAL: 168.4mm -->
+<g class="cursor-pointer group" transform="translate(320, 260)">
+<!-- Concentric Warning Acoustic Radar Pulse Rings -->
+<ellipse cx="0" cy="0" fill="none" opacity="0.6" rx="42" ry="21" stroke="#EF5350" stroke-width="1.2">
+<animate attributename="rx" dur="2.6s" repeatcount="indefinite" values="16;58;80"></animate>
+<animate attributename="ry" dur="2.6s" repeatcount="indefinite" values="8;29;40"></animate>
+<animate attributename="opacity" dur="2.6s" repeatcount="indefinite" values="0.8;0.3;0"></animate>
+</ellipse>
+<!-- Datum Base Crosshairs -->
+<ellipse cx="0" cy="0" fill="#EF5350" fill-opacity="0.25" rx="16" ry="8" stroke="#EF5350" stroke-width="1"></ellipse>
+<line stroke="#EF5350" stroke-dasharray="2,2" stroke-width="0.8" x1="-22" x2="22" y1="0" y2="0"></line>
+<line stroke="#EF5350" stroke-dasharray="2,2" stroke-width="0.8" x1="0" x2="0" y1="-12" y2="12"></line>
+<circle cx="0" cy="0" fill="#EF5350" r="3"></circle>
+<!-- 3D Column Body (Height corresponds to 168.4mm -> ~125px) -->
+<path d="M -10,0 L -10,-125 L 10,-125 L 10,0 Z" fill="url(#pillarSambalpur)"></path>
+<!-- Column Top Face (Acrylic 3D cap) -->
+<ellipse cx="0" cy="-125" fill="#FFA4A2" rx="10" ry="4.5" stroke="#FFFFFF" stroke-width="1"></ellipse>
+<line opacity="0.6" stroke="#FFFFFF" stroke-width="0.5" x1="-10" x2="-10" y1="0" y2="-125"></line>
+<line opacity="0.6" stroke="#000000" stroke-width="0.8" x1="10" x2="10" y1="0" y2="-125"></line>
+<!-- NASA/Palantir Floating Technical Datum Reticle Callout -->
+<line stroke="#48CAE4" stroke-width="1" x1="0" x2="40" y1="-125" y2="-155"></line>
+<line stroke="#48CAE4" stroke-width="1" x1="40" x2="185" y1="-155" y2="-155"></line>
+<!-- Callout Container Card (Floating Slate) -->
+<g transform="translate(40, -196)">
+<rect fill="#080D14" height="40" opacity="0.95" rx="2" stroke="#EF5350" stroke-width="1" width="165"></rect>
+<rect fill="#EF5350" height="40" width="3" x="0" y="0"></rect>
+<text fill="#F0F4F8" font-family="IBM Plex Mono" font-size="10" font-weight="600" x="8" y="14">SAMBALPUR [SB-09]</text>
+<text fill="#EF5350" font-family="IBM Plex Mono" font-size="11" font-weight="700" x="8" y="27">168.4 mm <tspan fill="#8D9AAA" font-size="8.5" font-weight="400">/ 24h ACCUM</tspan></text>
+<text fill="#8D9AAA" font-family="IBM Plex Mono" font-size="7.5" x="8" y="36">21.4669°N, 83.9812°E • CRITICAL</text>
+</g>
+</g>
+<!-- 2. Cuttack Station (CT-03) • 112.0mm -->
+<g class="cursor-pointer" transform="translate(730, 350)">
+<ellipse cx="0" cy="0" fill="#F28C45" fill-opacity="0.25" rx="14" ry="7" stroke="#F28C45" stroke-width="0.8"></ellipse>
+<path d="M -8,0 L -8,-84 L 8,-84 L 8,0 Z" fill="url(#pillarCuttack)"></path>
+<ellipse cx="0" cy="-84" fill="#FFDCC1" rx="8" ry="3.5" stroke="#F28C45" stroke-width="0.8"></ellipse>
+<circle cx="0" cy="0" fill="#F28C45" r="2.5"></circle>
+<!-- Callout -->
+<line stroke="#F28C45" stroke-width="0.8" x1="0" x2="25" y1="-84" y2="-105"></line>
+<line stroke="#F28C45" stroke-width="0.8" x1="25" x2="135" y1="-105" y2="-105"></line>
+<g transform="translate(25, -135)">
+<rect fill="#080D14" height="29" opacity="0.92" rx="2" stroke="#F28C45" stroke-width="0.8" width="125"></rect>
+<text fill="#F0F4F8" font-family="IBM Plex Mono" font-size="9" font-weight="600" x="6" y="12">CUTTACK [CT-03]</text>
+<text fill="#F28C45" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" x="6" y="23">112.0 mm <tspan fill="#8D9AAA" font-size="7.5">HIGH</tspan></text>
+</g>
+</g>
+<!-- 3. Bhubaneswar Station (BB-01) • 62.1mm -->
+<g class="cursor-pointer" transform="translate(755, 410)">
+<ellipse cx="0" cy="0" fill="#EAB54F" fill-opacity="0.25" rx="12" ry="6" stroke="#EAB54F" stroke-width="0.8"></ellipse>
+<path d="M -7,0 L -7,-50 L 7,-50 L 7,0 Z" fill="url(#pillarBhubaneswar)"></path>
+<ellipse cx="0" cy="-50" fill="#FEF08A" rx="7" ry="3" stroke="#EAB54F" stroke-width="0.8"></ellipse>
+<circle cx="0" cy="0" fill="#EAB54F" r="2.5"></circle>
+<text fill="#EAB54F" font-family="IBM Plex Mono" font-size="8.5" font-weight="500" x="12" y="-45">BBSR 62.1mm</text>
+</g>
+<!-- 4. Kendrapara Station (KD-07) • 94.6mm -->
+<g class="cursor-pointer" transform="translate(860, 340)">
+<ellipse cx="0" cy="0" fill="#F28C45" fill-opacity="0.25" rx="12" ry="6" stroke="#F28C45" stroke-width="0.8"></ellipse>
+<path d="M -7,0 L -7,-72 L 7,-72 L 7,0 Z" fill="url(#pillarCuttack)"></path>
+<ellipse cx="0" cy="-72" fill="#FFDCC1" rx="7" ry="3" stroke="#F28C45" stroke-width="0.8"></ellipse>
+<circle cx="0" cy="0" fill="#F28C45" r="2.5"></circle>
+<text fill="#F28C45" font-family="IBM Plex Mono" font-size="8.5" font-weight="500" x="12" y="-68">KENDRAPARA 94.6mm</text>
+</g>
+<!-- 5. Puri Coast (PU-02) • 74.5mm -->
+<g class="cursor-pointer" transform="translate(790, 460)">
+<ellipse cx="0" cy="0" fill="#EAB54F" fill-opacity="0.25" rx="11" ry="5.5" stroke="#EAB54F" stroke-width="0.8"></ellipse>
+<path d="M -6,0 L -6,-58 L 6,-58 L 6,0 Z" fill="url(#pillarBhubaneswar)"></path>
+<ellipse cx="0" cy="-58" fill="#FEF08A" rx="6" ry="2.8"></ellipse>
+<circle cx="0" cy="0" fill="#EAB54F" r="2.5"></circle>
+<text fill="#EAB54F" font-family="IBM Plex Mono" font-size="8.5" font-weight="500" x="10" y="-52">PURI 74.5mm</text>
+</g>
+<!-- 6. Balasore North Coast (BL-12) • 38.2mm -->
+<g class="cursor-pointer" transform="translate(880, 210)">
+<ellipse cx="0" cy="0" fill="#48CAE4" fill-opacity="0.25" rx="10" ry="5" stroke="#48CAE4" stroke-width="0.8"></ellipse>
+<path d="M -5,0 L -5,-30 L 5,-30 L 5,0 Z" fill="url(#pillarTeal)"></path>
+<ellipse cx="0" cy="-30" fill="#BAE6FD" rx="5" ry="2.5"></ellipse>
+<circle cx="0" cy="0" fill="#48CAE4" r="2"></circle>
+<text fill="#48CAE4" font-family="IBM Plex Mono" font-size="8" x="9" y="-25">BALASORE 38.2mm</text>
+</g>
+<!-- 7. Koraput Highland (KP-19) • 18.0mm -->
+<g class="cursor-pointer" transform="translate(340, 560)">
+<ellipse cx="0" cy="0" fill="#35C98B" fill-opacity="0.25" rx="9" ry="4.5" stroke="#35C98B" stroke-width="0.8"></ellipse>
+<path d="M -4.5,0 L -4.5,-16 L 4.5,-16 L 4.5,0 Z" fill="url(#pillarGreen)"></path>
+<ellipse cx="0" cy="-16" fill="#A7F3D0" rx="4.5" ry="2.2"></ellipse>
+<circle cx="0" cy="0" fill="#35C98B" r="2"></circle>
+<text fill="#35C98B" font-family="IBM Plex Mono" font-size="8" x="9" y="-12">KORAPUT 18.0mm</text>
+</g>
+</svg>
+<!-- FLOATING HUD OVERLAY: Top Projection & Layer Controls (Linear / Deck.gl HUD) -->
+<div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
+<!-- Projection Pill Toggle -->
+<div class="glass-slate p-0.5 rounded border border-border-subtle flex items-center shadow-lg">
+<button class="px-2.5 py-1 rounded text-[11px] mono bg-[#142233] text-primary border border-primary/40 font-medium" id="toggle-3d">3D Perspective (45°)</button>
+<button class="px-2.5 py-1 rounded text-[11px] mono text-text-muted hover:text-text-secondary transition-colors" id="toggle-2d">2D Ortho (EPSG:4326)</button>
+</div>
+<!-- Layer Switches -->
+<div class="glass-slate p-1 rounded border border-border-subtle flex items-center gap-1 shadow-lg text-[11px] mono text-text-secondary">
+<button class="px-2 py-0.5 rounded bg-primary/10 border border-primary/30 text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">water</span>
+<span>Rivers (4 Basins)</span>
+</button>
+<button class="px-2 py-0.5 rounded hover:bg-[#121B27] text-text-secondary hover:text-text-primary flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">terrain</span>
+<span>Elevation HAND</span>
+</button>
+<button class="px-2 py-0.5 rounded hover:bg-[#121B27] text-text-secondary hover:text-text-primary flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">radar</span>
+<span>Doppler Isohyet</span>
+</button>
+<button class="px-2 py-0.5 rounded hover:bg-[#121B27] text-text-secondary hover:text-text-primary flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[13px]">grid_4x4</span>
+<span>IMD 0.25° Mesh</span>
+</button>
+</div>
+</div>
+<!-- FLOATING HUD OVERLAY: Live Coordinate & Elevation Crosshair (NASA Console Style) -->
+<div class="absolute top-4 right-[416px] z-20 hidden 2xl:flex items-center gap-3 glass-slate px-3 py-1.5 rounded border border-border-subtle mono text-[10px] text-text-secondary shadow-lg">
+<div class="flex items-center gap-1.5">
+<span class="text-text-muted">FOCUS:</span>
+<span class="text-text-primary">21.4669°N, 83.9812°E</span>
+</div>
+<span class="text-border-subtle">|</span>
+<div class="flex items-center gap-1.5">
+<span class="text-text-muted">DATUM ELEV:</span>
+<span class="text-primary font-medium">178 m MSL</span>
+</div>
+<span class="text-border-subtle">|</span>
+<div class="flex items-center gap-1.5">
+<span class="text-text-muted">RUNOFF COEFF:</span>
+<span class="text-risk-high font-medium">0.84 Cw</span>
+</div>
+</div>
+<!-- FLOATING HUD OVERLAY: Bottom-Left Precipitation Index & Scale Ramp -->
+<div class="absolute bottom-4 left-4 z-20 glass-slate p-2.5 rounded border border-border-subtle flex flex-col gap-1.5 shadow-xl max-w-sm">
+<div class="flex items-center justify-between text-[10px] mono text-text-muted uppercase">
+<span>24h Inundation / Isohyet Scale</span>
+<span class="text-primary">deck.gl ColumnLayer</span>
+</div>
+<!-- Quantitative Scale Swatches -->
+<div class="flex items-center gap-1">
+<div class="h-2 w-9 rounded-l bg-secondary flex items-center justify-center text-[8px] mono text-black font-semibold">0</div>
+<div class="h-2 w-9 bg-risk-low flex items-center justify-center text-[8px] mono text-black font-semibold">20</div>
+<div class="h-2 w-9 bg-risk-moderate flex items-center justify-center text-[8px] mono text-black font-semibold">35</div>
+<div class="h-2 w-9 bg-risk-high flex items-center justify-center text-[8px] mono text-black font-semibold">64.5</div>
+<div class="h-2 w-9 bg-risk-critical flex items-center justify-center text-[8px] mono text-white font-semibold">125</div>
+<div class="h-2 w-9 rounded-r bg-[#93000A] flex items-center justify-center text-[8px] mono text-white font-semibold">200+</div>
+</div>
+<div class="flex items-center justify-between text-[9px] mono text-text-muted">
+<span>Normal (&lt;35mm)</span>
+<span>Heavy (&gt;64.5mm)</span>
+<span class="text-risk-critical font-medium">Extr (&gt;150mm)</span>
+</div>
+</div>
+<!-- FLOATING HUD OVERLAY: Time-Step Geospatial Playback Slider -->
+<div class="absolute bottom-4 left-[340px] z-20 hidden md:flex items-center gap-3 glass-slate px-3 py-1.5 rounded border border-border-subtle shadow-xl mono text-[11px]">
+<button class="text-text-secondary hover:text-primary transition-colors flex items-center">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="text-text-muted text-[10px]">T-24h</span>
+<div class="w-36 bg-[#131D28] h-1.5 rounded-full relative overflow-hidden">
+<div class="bg-primary h-full w-[70%]"></div>
+</div>
+<span class="text-primary font-medium text-[10px]">T+00h (NOW)</span>
+<span class="text-text-muted text-[10px]">T+48h</span>
+</div>
+<span class="text-border-subtle">|</span>
+<span class="text-[10px] text-text-secondary">STEP: <span class="text-text-primary">15m</span></span>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- 2B. FLOATING RIGHT INTELLIGENCE DRAWER / OPERATIONAL COLUMN           -->
+<!-- ===================================================================== -->
+<aside class="absolute top-0 right-0 w-[400px] h-full glass-slate hairline-l flex flex-col justify-between z-30 select-none overflow-hidden">
+<!-- Drawer Header: Station Focus Reticle -->
+<div class="p-3.5 hairline-b bg-[#0B111A]/95 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-risk-critical animate-pulse"></span>
+<span class="font-mono text-[13px] font-bold text-text-primary tracking-tight">SAMBALPUR (SB-09)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-risk-critical/20 border border-risk-critical/40 text-risk-critical mono text-[10px] font-bold">
+              EXTREME TAIL HAZARD
+            </span>
+</div>
+<div class="flex items-center justify-between text-[10px] mono text-text-muted">
+<span>21.4669°N, 83.9812°E • Upper Mahanadi</span>
+<span class="text-primary">ELEV: 178m MSL</span>
+</div>
+</div>
+<!-- Scrollable Telemetry Stacks -->
+<div class="flex-1 overflow-y-auto p-3.5 space-y-3.5 text-xs">
+<!-- Supervised ML Inference Card (Clean Flat Slate) -->
+<div class="p-3 rounded bg-[#090F17] border border-border-subtle flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="mono text-[10px] uppercase text-text-muted tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">psychology</span>
+<span>Supervised ML Prediction</span>
+</span>
+<span class="mono text-[10px] text-text-secondary">Ensemble Model v4.1</span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<span class="text-2xl font-bold mono text-risk-critical tracking-tight">168.4</span>
+<span class="mono text-[11px] text-text-muted"> mm / 24h</span>
+<div class="text-[10px] mono text-text-secondary mt-0.5">
+                  90% CI: <span class="text-text-primary font-medium">152.0 — 184.8 mm</span>
+</div>
+</div>
+<div class="text-right">
+<span class="px-2 py-0.5 rounded bg-risk-critical/15 text-risk-critical mono text-[10px] font-semibold block">VERY HEAVY RAIN</span>
+<span class="text-[10px] mono text-text-muted mt-1 block">P(&gt;64.5mm) = <strong class="text-text-primary">0.884</strong></span>
+</div>
+</div>
+</div>
+<!-- Live Micro-Sensors Grid (4-up Matrix) -->
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 rounded bg-[#090F17] border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">thermostat</span>
+<span class="mono text-[10px]">Temp</span>
+</div>
+<span class="mono text-[11px] font-semibold text-text-primary">27.4 °C</span>
+</div>
+<div class="p-2 rounded bg-[#090F17] border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">humidity_percentage</span>
+<span class="mono text-[10px]">RH Sat.</span>
+</div>
+<span class="mono text-[11px] font-semibold text-primary">94.0 %</span>
+</div>
+<div class="p-2 rounded bg-[#090F17] border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">compress</span>
+<span class="mono text-[10px]">Baro</span>
+</div>
+<span class="mono text-[11px] font-semibold text-text-primary">998.2 hPa</span>
+</div>
+<div class="p-2 rounded bg-[#090F17] border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">air</span>
+<span class="mono text-[10px]">Wind</span>
+</div>
+<span class="mono text-[11px] font-semibold text-text-primary">28 km/h ENE</span>
+</div>
+</div>
+<!-- Hirakud Reservoir Stage & Dam Capacity Buffer -->
+<div class="p-3 rounded bg-[#090F17] border border-border-subtle flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 mono text-[11px] text-text-primary font-medium">
+<span class="material-symbols-outlined text-[15px] text-primary">flood</span>
+<span>Hirakud Reservoir Head</span>
+</div>
+<span class="mono text-[10px] text-risk-high font-medium">+18% Inflow Delta</span>
+</div>
+<!-- Segmented Gauge Bar -->
+<div class="w-full bg-[#121A25] h-2.5 rounded-sm overflow-hidden flex p-0.5 gap-0.5">
+<div class="bg-primary h-full rounded-sm" style="width: 78%;"></div>
+<div class="bg-risk-critical h-full rounded-sm" style="width: 19%;"></div>
+<div class="bg-border-subtle h-full rounded-sm" style="width: 3%;"></div>
+</div>
+<div class="flex items-center justify-between text-[10px] mono text-text-muted">
+<span>Current: <strong class="text-text-primary">628.4 ft</strong></span>
+<span class="text-risk-critical font-medium">FRL: 630.0 ft (1.6 ft buffer)</span>
+</div>
+</div>
+<!-- Hydrometric Severity Ranking (Density Engineered Table) -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between mono text-[10px] text-text-muted uppercase tracking-wider px-0.5">
+<span>Catchment Severity Ranking</span>
+<span>24h Accum</span>
+</div>
+<div class="border border-border-subtle rounded divide-y divide-border-subtle overflow-hidden bg-[#090F17]">
+<!-- Rank 1: Sambalpur -->
+<div class="p-2 flex items-center justify-between bg-risk-critical/10">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-critical">01</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-semibold text-text-primary truncate">Sambalpur</span>
+<span class="mono text-[9px] text-text-muted">Mahanadi Reach</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-critical">168.4 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-critical/20 text-risk-critical mono text-[9px] font-bold">CRIT</span>
+</div>
+</div>
+<!-- Rank 2: Cuttack -->
+<div class="p-2 flex items-center justify-between hover:bg-[#0D1520] transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-high">02</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-medium text-text-primary truncate">Cuttack</span>
+<span class="mono text-[9px] text-text-muted">Delta Apex</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-high">112.0 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-high/20 text-risk-high mono text-[9px] font-bold">HIGH</span>
+</div>
+</div>
+<!-- Rank 3: Kendrapara -->
+<div class="p-2 flex items-center justify-between hover:bg-[#0D1520] transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-high">03</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-medium text-text-primary truncate">Kendrapara</span>
+<span class="mono text-[9px] text-text-muted">Coastal Marsh</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-high">94.6 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-high/20 text-risk-high mono text-[9px] font-bold">HIGH</span>
+</div>
+</div>
+<!-- Rank 4: Puri -->
+<div class="p-2 flex items-center justify-between hover:bg-[#0D1520] transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-moderate">04</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-medium text-text-primary truncate">Puri</span>
+<span class="mono text-[9px] text-text-muted">Coastline</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-moderate">74.5 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-moderate/20 text-risk-moderate mono text-[9px]">MOD</span>
+</div>
+</div>
+<!-- Rank 5: Bhubaneswar -->
+<div class="p-2 flex items-center justify-between hover:bg-[#0D1520] transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-moderate">05</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-medium text-text-primary truncate">Bhubaneswar</span>
+<span class="mono text-[9px] text-text-muted">Urban Basin</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-moderate">62.1 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-moderate/20 text-risk-moderate mono text-[9px]">MOD</span>
+</div>
+</div>
+<!-- Rank 6: Balasore -->
+<div class="p-2 flex items-center justify-between hover:bg-[#0D1520] transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="mono text-[10px] font-bold text-risk-low">06</span>
+<div class="flex flex-col min-w-0">
+<span class="mono text-[11px] font-medium text-text-primary truncate">Balasore</span>
+<span class="mono text-[9px] text-text-muted">Subarnarekha</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="mono text-[11px] font-bold text-risk-low">38.2 mm</span>
+<span class="px-1.5 py-0.2 rounded bg-risk-low/20 text-risk-low mono text-[9px]">LOW</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer: Quick SitRep Dispatch & Export Action -->
+<div class="p-3 hairline-t bg-[#080D14] flex items-center gap-2">
+<button class="flex-1 py-1.5 rounded bg-[#131F2E] hover:bg-[#1A2A3D] text-primary border border-primary/30 mono text-[11px] font-medium flex items-center justify-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>SIMULATE RUNOFF</span>
+</button>
+<button class="px-2.5 py-1.5 rounded bg-[#0D1520] hover:bg-[#152030] text-text-secondary hover:text-text-primary border border-border-subtle mono text-[11px] flex items-center justify-center transition-all" title="Export GeoTIFF">
+<span class="material-symbols-outlined text-[15px]">download</span>
+</button>
+</div>
+</aside>
+<!-- ===================================================================== -->
+<!-- 2C. DOCKED LOWER SCIENTIFIC INTELLIGENCE BENCH (3 Precision Columns)  -->
+<!-- ===================================================================== -->
+<div class="absolute bottom-0 left-0 right-[400px] z-25 glass-slate hairline-t select-none transition-all" id="bottom-console">
+<!-- Console Dock Toggle Header -->
+<div class="px-4 py-1.5 hairline-b bg-[#090F16]/95 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="mono text-[11px] font-semibold text-text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">data_thresholding</span>
+<span>DECISION BENCH &amp; HYDROLOGIC VERIFICATION</span>
+</span>
+<span class="text-border-subtle">|</span>
+<span class="mono text-[10px] text-text-muted">SECTOR: Mahanadi-Delta 04</span>
+</div>
+<div class="flex items-center gap-2 mono text-[10px] text-text-muted">
+<button class="hover:text-text-primary flex items-center gap-1 transition-colors" id="minimize-bench">
+<span class="material-symbols-outlined text-[14px]">unfold_less</span>
+<span>Docked</span>
+</button>
+</div>
+</div>
+<!-- 3 Docked Analytical Columns -->
+<div class="p-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Column 1: 24h Hydro-Met Comparison Multi-Series Chart -->
+<div class="bg-[#090F17] p-2.5 rounded border border-border-subtle flex flex-col justify-between">
+<div class="flex items-center justify-between pb-1">
+<div class="flex flex-col">
+<span class="mono text-[11px] font-semibold text-text-primary">24h Precipitation Trajectory</span>
+<span class="mono text-[9px] text-text-muted">JAL-SANKETH ML vs IMD GFS Baseline vs AWS</span>
+</div>
+<span class="material-symbols-outlined text-[15px] text-primary">multiline_chart</span>
+</div>
+<!-- Precision SVG Metric Line Chart -->
+<div class="w-full h-24 my-1 relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 320 80">
+<!-- Hairline Horizontal Grids -->
+<line stroke="#162230" stroke-width="0.8" x1="25" x2="315" y1="12" y2="12"></line>
+<line stroke="#162230" stroke-width="0.8" x1="25" x2="315" y1="36" y2="36"></line>
+<line stroke="#1F2E40" stroke-width="0.8" x1="25" x2="315" y1="60" y2="60"></line>
+<!-- Y-Axis labels -->
+<text fill="#4B5A6D" font-family="IBM Plex Mono" font-size="7" x="2" y="15">160mm</text>
+<text fill="#4B5A6D" font-family="IBM Plex Mono" font-size="7" x="2" y="39">80mm</text>
+<text fill="#4B5A6D" font-family="IBM Plex Mono" font-size="7" x="2" y="63">10mm</text>
+<!-- Confidence Interval Shaded Band for Model -->
+<polygon fill="#48CAE4" fill-opacity="0.12" points="25,62 80,52 140,36 210,18 280,8 315,6 315,16 280,22 210,32 140,48 80,60 25,66"></polygon>
+<!-- Curve 1: IMD GFS Numerical Model Baseline (Dashed Muted) -->
+<path d="M 25,64 Q 80,58 140,46 T 240,28 L 315,22" fill="none" stroke="#586677" stroke-dasharray="3,2" stroke-width="1.2"></path>
+<!-- Curve 2: JAL-SANKETH Supervised XGBoost Ensemble (Solid Cyan) -->
+<path d="M 25,64 Q 80,54 140,40 T 240,18 L 315,10" fill="none" stroke="#48CAE4" stroke-width="2"></path>
+<!-- Curve 3: Ground Truth AWS Radar (Amber Stepped / Circles) -->
+<path d="M 25,64 L 60,60 L 100,56 L 150,42 L 200,34 L 240,20" fill="none" stroke="#EAB54F" stroke-width="1.3"></path>
+<circle cx="240" cy="20" fill="#EAB54F" r="2.5"></circle>
+<!-- Crosshair at T=Now -->
+<line stroke="#EF5350" stroke-dasharray="2,2" stroke-width="0.8" x1="240" x2="240" y1="6" y2="68"></line>
+</svg>
+</div>
+<!-- Legend Indicator -->
+<div class="flex items-center justify-between text-[9px] mono pt-1 border-t border-border-subtle/60 text-text-muted">
+<span class="flex items-center gap-1 text-primary"><span class="w-2 h-0.5 bg-primary"></span> JAL-SANKETH ML</span>
+<span class="flex items-center gap-1 text-risk-moderate"><span class="w-1.5 h-1.5 rounded-full bg-risk-moderate"></span> Ground AWS</span>
+<span class="flex items-center gap-1 text-text-muted"><span class="w-2 h-0.5 bg-text-muted border-dashed"></span> IMD GFS 0.25°</span>
+</div>
+</div>
+<!-- Column 2: Catchment Flood Susceptibility Matrix -->
+<div class="bg-[#090F17] p-2.5 rounded border border-border-subtle flex flex-col justify-between">
+<div class="flex items-center justify-between pb-1">
+<div class="flex flex-col">
+<span class="mono text-[11px] font-semibold text-text-primary">Hydrological Inundation Matrix</span>
+<span class="mono text-[9px] text-text-muted">Antecedent Saturation &amp; River Proximity</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-risk-high/15 text-risk-high mono text-[9px] font-bold">SUSCEPTIBLE</span>
+</div>
+<div class="space-y-1.5 my-0.5 text-[10px] mono">
+<div>
+<div class="flex justify-between text-text-secondary mb-0.5">
+<span>Antecedent Precipitation Index (7D)</span>
+<span class="text-risk-high font-medium">84 / 100</span>
+</div>
+<div class="w-full bg-[#131D28] h-1 rounded-full overflow-hidden">
+<div class="bg-risk-high h-full w-[84%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-text-secondary mb-0.5">
+<span>Soil Moisture Saturation (0–100cm)</span>
+<span class="text-risk-critical font-medium">91.4% Sat</span>
+</div>
+<div class="w-full bg-[#131D28] h-1 rounded-full overflow-hidden">
+<div class="bg-risk-critical h-full w-[91%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-text-secondary mb-0.5">
+<span>HAND Hydraulic Buffer (Height above riverbed)</span>
+<span class="text-risk-moderate font-medium">1.2m (Low Margin)</span>
+</div>
+<div class="w-full bg-[#131D28] h-1 rounded-full overflow-hidden">
+<div class="bg-risk-moderate h-full w-[72%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-[9px] mono pt-1 border-t border-border-subtle/60 text-text-muted">
+<span>Infiltration Cap: <strong class="text-text-primary">4.2 mm/h</strong></span>
+<span>Discharge Rate: <strong class="text-risk-high">8,420 m³/s</strong></span>
+</div>
+</div>
+<!-- Column 3: Decision Advisories & Scientific Provenance Disclaimer -->
+<div class="bg-[#090F17] p-2.5 rounded border border-border-subtle flex flex-col justify-between">
+<div class="flex items-center justify-between pb-1">
+<div class="flex flex-col">
+<span class="mono text-[11px] font-semibold text-text-primary">Automated Decision Directives</span>
+<span class="mono text-[9px] text-text-muted">Sector-04 Inundation Protocols</span>
+</div>
+<span class="material-symbols-outlined text-[15px] text-risk-moderate">campaign</span>
+</div>
+<!-- Scrollable Bulletin Items -->
+<div class="space-y-1 my-0.5 max-h-16 overflow-y-auto pr-1">
+<div class="p-1.5 rounded bg-[#0D1520] border-l-2 border-risk-critical">
+<div class="flex items-center justify-between mono text-[9px]">
+<span class="text-risk-critical font-bold">SIH-ADV-0814-01 • Naraj Embankment</span>
+<span class="text-text-muted">08:00 IST</span>
+</div>
+<p class="text-[10px] text-text-secondary leading-tight mt-0.5 truncate">
+                  Low-lying floodplain evacuation staging advised for Zone 4 (Banki-Naraj).
+                </p>
+</div>
+<div class="p-1.5 rounded bg-[#0D1520] border-l-2 border-risk-moderate">
+<div class="flex items-center justify-between mono text-[9px]">
+<span class="text-risk-moderate font-bold">SIH-ADV-0814-02 • Keonjhar Sluices</span>
+<span class="text-text-muted">07:15 IST</span>
+</div>
+<p class="text-[10px] text-text-secondary leading-tight mt-0.5 truncate">
+                  Actuate drainage gates along upper Baitarani tributaries.
+                </p>
+</div>
+</div>
+<!-- Model Provenance Notice -->
+<div class="pt-1 border-t border-border-subtle/60 flex items-center justify-between text-[8.5px] mono text-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px] text-primary">verified</span>
+<span>Trained on 4,759 NWDP records (2018–24). High precision on moderate; documented tail imbalance &gt;150mm.</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Visualizer Camera Scripts -->
+<script>
+    (function initStationInteractions() {
+      const toggle3D = document.getElementById('toggle-3d');
+      const toggle2D = document.getElementById('toggle-2d');
+      const svg = document.getElementById('geo-svg');
+
+      if (toggle3D && toggle2D && svg) {
+        toggle3D.addEventListener('click', () => {
+          toggle3D.className = 'px-2.5 py-1 rounded text-[11px] mono bg-[#142233] text-primary border border-primary/40 font-medium';
+          toggle2D.className = 'px-2.5 py-1 rounded text-[11px] mono text-text-muted hover:text-text-secondary transition-colors';
+          svg.style.transform = 'perspective(1000px) rotateX(12deg) scale(0.98)';
+          svg.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+
+        toggle2D.addEventListener('click', () => {
+          toggle2D.className = 'px-2.5 py-1 rounded text-[11px] mono bg-[#142233] text-primary border border-primary/40 font-medium';
+          toggle3D.className = 'px-2.5 py-1 rounded text-[11px] mono text-text-muted hover:text-text-secondary transition-colors';
+          svg.style.transform = 'perspective(none) rotateX(0deg) scale(1)';
+          svg.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+        });
+      }
+    })();
+  </script>
+</body></html>

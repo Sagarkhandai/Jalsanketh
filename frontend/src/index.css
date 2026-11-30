@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-canvas: #101310;
+  --color-sidebar: #141a14;
+  --color-surface: #19221a;
+  --color-surface-elevated: #29382b;
+  --color-accent: #819a73;
+  --color-accent-interactive: #bbd0a8;
+  --color-ivory: #edece3;
+  --color-sage-muted: #a0aa9c;
+  --color-luxury: #c7b795;
+
+  --color-status-nominal: #819a73;
+  --color-status-moderate: #c7b795;
+  --color-status-elevated: #c88d55;
+  --color-status-critical: #b85a4a;
+
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #101310;
+    color: #edece3;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior: none;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #101310;
+}
+::-webkit-scrollbar-thumb {
+  background: #29382b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4e3c;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-matte {
+  background-color: #19221a;
+  border: 1px solid rgba(160, 170, 156, 0.14);
+}
+
+.surface-elevated {
+  background-color: #29382b;
+  border: 1px solid rgba(187, 208, 168, 0.16);
+}
+
+/* MapLibre Obsidian Forest overrides */
+.maplibregl-popup-content {
+  background: #19221a !important;
+  color: #edece3 !important;
+  border: 1px solid rgba(160, 170, 156, 0.22);
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+  padding: 12px 14px !important;
+  font-family: "Manrope", sans-serif !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: #19221a !important;
+  border-bottom-color: #19221a !important;
+}
+.maplibregl-popup-close-button {
+  color: #a0aa9c !important;
+  right: 6px !important;
+  top: 4px !important;
+}
+.maplibregl-ctrl-group {
+  background: #141a14 !important;
+  border: 1px solid rgba(160, 170, 156, 0.18) !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(160, 170, 156, 0.14) !important;
+}
+.maplibregl-ctrl-icon {
+  filter: invert(0.9) sepia(0.1) hue-rotate(60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
