@@ -113,28 +113,28 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
             tileSize: 256,
             attribution: 'Tiles &copy; Esri — World Imagery',
           },
-          cartoLabels: {
+          esriLabels: {
             type: 'raster',
             tiles: [
-              'https://a.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png',
-              'https://b.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png',
+              'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
             ],
             tileSize: 256,
           },
-          osmStreet: {
-            type: 'raster',
-            tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '&copy; OpenStreetMap contributors',
-          },
-          cartoDark: {
+          esriStreet: {
             type: 'raster',
             tiles: [
-              'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-              'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
             ],
             tileSize: 256,
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            attribution: 'Tiles &copy; Esri — World Street Map',
+          },
+          esriDark: {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Tiles &copy; Esri — Dark Gray Canvas',
           },
         },
         layers: [
@@ -147,24 +147,24 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           {
             id: 'layer-street',
             type: 'raster',
-            source: 'osmStreet',
+            source: 'esriStreet',
             layout: { visibility: 'none' },
           },
           {
             id: 'layer-dark',
             type: 'raster',
-            source: 'cartoDark',
+            source: 'esriDark',
             layout: { visibility: 'none' },
             paint: {
               'raster-hue-rotate': 45,
-              'raster-saturation': -0.35,
+              'raster-saturation': -0.25,
               'raster-brightness-max': 0.85,
             },
           },
           {
             id: 'layer-labels',
             type: 'raster',
-            source: 'cartoLabels',
+            source: 'esriLabels',
             layout: { visibility: 'visible' },
           },
         ],
@@ -193,7 +193,7 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
     if (!map) return;
     const apply = () => {
       map.setLayoutProperty('layer-satellite', 'visibility', basemap === 'satellite' ? 'visible' : 'none');
-      map.setLayoutProperty('layer-labels', 'visibility', basemap === 'satellite' ? 'visible' : 'none');
+      map.setLayoutProperty('layer-labels', 'visibility', basemap === 'satellite' || basemap === 'dark' ? 'visible' : 'none');
       map.setLayoutProperty('layer-street', 'visibility', basemap === 'street' ? 'visible' : 'none');
       map.setLayoutProperty('layer-dark', 'visibility', basemap === 'dark' ? 'visible' : 'none');
     };
