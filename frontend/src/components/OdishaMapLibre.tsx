@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import { Maximize2, Minimize2, RotateCcw, Search, X } from 'lucide-react';
+import { Compass, Maximize2, Minimize2, RotateCcw, Satellite, Search, X } from 'lucide-react';
 import { ForecastContextMode, HistoricalSourceMode, MonitoringLocation } from '../types/hydromet';
 import { getLocationRainfallAtStep } from '../utils/hydrometCalculations';
 
@@ -37,6 +37,7 @@ interface OdishaMapLibreProps {
   multiplier: number;
   riverStations: RiverStation[];
   gwlStations: GwlStation[];
+  onSwitchTo3D?: () => void;
 }
 
 const ODISHA_CENTER: [number, number] = [84.4, 20.45];
@@ -49,6 +50,8 @@ function severityHex(mm: number | null): string {
   return '#819A73';
 }
 
+type BasemapStyle = 'satellite' | 'street' | 'dark';
+
 export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
   locations,
   selectedLocationId,
@@ -59,11 +62,14 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
   multiplier,
   riverStations,
   gwlStations,
+  onSwitchTo3D,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
 
+  const [basemap, setBasemap] = useState<BasemapStyle>('satellite');
+  const [tilted3D, setTilted3D] = useState(false);
   const [showStations, setShowStations] = useState(true);
   const [showRivers, setShowRivers] = useState(false);
   const [showGwl, setShowGwl] = useState(false);
@@ -90,7 +96,7 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
     });
   }, [locations, districtFilter, searchQuery]);
 
-  // Initialize MapLibre GL JS once
+  // Initialize MapLibre GL JS with Real Satellite + Street + Obsidian Dark raster layers
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -99,34 +105,75 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
       style: {
         version: 8,
         sources: {
+          esriSat: {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Tiles &copy; Esri — World Imagery',
+          },
+          cartoLabels: {
+            type: 'raster',
+            tiles: [
+              'https://a.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png',
+            ],
+            tileSize: 256,
+          },
+          osmStreet: {
+            type: 'raster',
+            tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors',
+          },
           cartoDark: {
             type: 'raster',
             tiles: [
               'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
               'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-              'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
             ],
             tileSize: 256,
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
           },
         },
         layers: [
           {
-            id: 'carto-dark-layer',
+            id: 'layer-satellite',
+            type: 'raster',
+            source: 'esriSat',
+            layout: { visibility: 'visible' },
+          },
+          {
+            id: 'layer-street',
+            type: 'raster',
+            source: 'osmStreet',
+            layout: { visibility: 'none' },
+          },
+          {
+            id: 'layer-dark',
             type: 'raster',
             source: 'cartoDark',
+            layout: { visibility: 'none' },
             paint: {
               'raster-hue-rotate': 45,
               'raster-saturation': -0.35,
               'raster-brightness-max': 0.85,
             },
           },
+          {
+            id: 'layer-labels',
+            type: 'raster',
+            source: 'cartoLabels',
+            layout: { visibility: 'visible' },
+          },
         ],
       },
       center: ODISHA_CENTER,
-      zoom: 6.4,
+      zoom: 6.5,
       minZoom: 5.5,
-      maxZoom: 14,
+      maxZoom: 17,
+      pitch: 0,
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
@@ -140,12 +187,31 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
     };
   }, []);
 
+  // Switch basemap visibility cleanly without destroying markers
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      map.setLayoutProperty('layer-satellite', 'visibility', basemap === 'satellite' ? 'visible' : 'none');
+      map.setLayoutProperty('layer-labels', 'visibility', basemap === 'satellite' ? 'visible' : 'none');
+      map.setLayoutProperty('layer-street', 'visibility', basemap === 'street' ? 'visible' : 'none');
+      map.setLayoutProperty('layer-dark', 'visibility', basemap === 'dark' ? 'visible' : 'none');
+    };
+    if (map.isStyleLoaded()) apply();
+    else map.once('load', apply);
+  }, [basemap]);
+
+  // Toggle 3D angled pitch
+  useEffect(() => {
+    mapRef.current?.easeTo({ pitch: tilted3D ? 45 : 0, duration: 500 });
+  }, [tilted3D]);
+
   useEffect(() => {
     const t = setTimeout(() => mapRef.current?.resize(), 120);
     return () => clearTimeout(t);
   }, [isFullscreen]);
 
-  // Update GeoJSON grid cells
+  // Update IMD 0.25° GeoJSON grid cells
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -186,13 +252,13 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           id: 'imd-grid-fill',
           type: 'fill',
           source: 'imd-grid',
-          paint: { 'fill-color': '#819A73', 'fill-opacity': 0.1 },
+          paint: { 'fill-color': '#819A73', 'fill-opacity': 0.14 },
         });
         map.addLayer({
           id: 'imd-grid-line',
           type: 'line',
           source: 'imd-grid',
-          paint: { 'line-color': '#BBD0A8', 'line-width': 1, 'line-opacity': 0.45 },
+          paint: { 'line-color': '#BBD0A8', 'line-width': 1.2, 'line-opacity': 0.65 },
         });
       }
     };
@@ -214,8 +280,8 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
     if (showRivers) {
       riverStations.forEach((r) => {
         const el = document.createElement('div');
-        el.style.width = '9px';
-        el.style.height = '9px';
+        el.style.width = '10px';
+        el.style.height = '10px';
         el.style.borderRadius = '2px';
         el.style.transform = 'rotate(45deg)';
         el.style.background = '#819A73';
@@ -230,15 +296,17 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
             <div style="margin-top:6px;">Mean: <b>${r.mean_m3s} m³/s</b> · Peak: <b>${r.max_m3s} m³/s</b></div>
           </div>
         `);
-        markersRef.current.push(new maplibregl.Marker({ element: el }).setLngLat([r.longitude, r.latitude]).setPopup(popup).addTo(map));
+        markersRef.current.push(
+          new maplibregl.Marker({ element: el }).setLngLat([r.longitude, r.latitude]).setPopup(popup).addTo(map),
+        );
       });
     }
 
     if (showGwl) {
       gwlStations.forEach((g) => {
         const el = document.createElement('div');
-        el.style.width = '9px';
-        el.style.height = '9px';
+        el.style.width = '10px';
+        el.style.height = '10px';
         el.style.borderRadius = '9999px';
         el.style.background = '#C7B795';
         el.style.border = '1.5px solid #101310';
@@ -252,7 +320,9 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
             <div style="margin-top:6px;">Mean depth: <b>${g.mean_depth_m} m</b> · RL: <b>${g.rl_msl_m ?? 'N/A'} m</b></div>
           </div>
         `);
-        markersRef.current.push(new maplibregl.Marker({ element: el }).setLngLat([g.longitude, g.latitude]).setPopup(popup).addTo(map));
+        markersRef.current.push(
+          new maplibregl.Marker({ element: el }).setLngLat([g.longitude, g.latitude]).setPopup(popup).addTo(map),
+        );
       });
     }
 
@@ -267,14 +337,34 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
 
         const el = document.createElement('button');
         el.type = 'button';
-        el.style.width = selected ? '18px' : '13px';
-        el.style.height = selected ? '18px' : '13px';
+        el.style.display = 'flex';
+        el.style.alignItems = 'center';
+        el.style.gap = '6px';
+        el.style.padding = selected ? '3px 8px' : '2px 6px';
         el.style.borderRadius = '9999px';
-        el.style.background = color;
-        el.style.border = selected ? '2.5px solid #EDECE3' : '1.5px solid #101310';
-        el.style.boxShadow = selected ? '0 0 0 4px rgba(187,208,168,0.28)' : 'none';
+        el.style.background = selected ? 'rgba(25, 34, 26, 0.96)' : 'rgba(20, 26, 20, 0.88)';
+        el.style.border = selected ? '1.5px solid #BBD0A8' : '1px solid rgba(160, 170, 156, 0.35)';
+        el.style.boxShadow = '0 4px 12px rgba(0,0,0,0.45)';
         el.style.cursor = 'pointer';
-        el.title = `${loc.name} (${rain != null ? `${rain.toFixed(1)} mm` : 'Unavailable'})`;
+        el.style.color = '#EDECE3';
+        el.style.fontSize = '11px';
+        el.style.fontWeight = '500';
+        el.style.whiteSpace = 'nowrap';
+
+        const dot = document.createElement('span');
+        dot.style.width = '8px';
+        dot.style.height = '8px';
+        dot.style.borderRadius = '9999px';
+        dot.style.background = color;
+        dot.style.flexShrink = '0';
+
+        const lbl = document.createElement('span');
+        lbl.textContent = `${loc.name.split('/')[0]} ${rain != null ? `${rain.toFixed(0)}mm` : ''}`;
+
+        el.appendChild(dot);
+        if (loc.isFeatured || selected) {
+          el.appendChild(lbl);
+        }
 
         el.addEventListener('click', () => onSelectLocation(loc.id));
 
@@ -301,7 +391,8 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
   const handleReset = () => {
     setDistrictFilter('ALL');
     setSearchQuery('');
-    mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.4, duration: 700 });
+    setTilted3D(false);
+    mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.5, pitch: 0, duration: 700 });
   };
 
   return (
@@ -322,7 +413,7 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search station or district..."
-              className="h-7 w-44 rounded-lg bg-[#19221A] border border-[#A0AA9C]/18 pl-8 pr-6 text-xs text-[#EDECE3] placeholder:text-[#A0AA9C]/60 focus:outline-none focus:border-[#819A73]"
+              className="h-7 w-40 rounded-lg bg-[#19221A] border border-[#A0AA9C]/18 pl-8 pr-6 text-xs text-[#EDECE3] placeholder:text-[#A0AA9C]/60 focus:outline-none focus:border-[#819A73]"
             />
             {searchQuery && (
               <button
@@ -348,10 +439,51 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {/* Real Satellite / Street / Dark Switcher */}
+          <div className="p-0.5 rounded-md bg-[#101310] border border-[#A0AA9C]/15 flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => setBasemap('satellite')}
+              className={`px-2 py-1 rounded text-[11px] flex items-center gap-1 cursor-pointer ${
+                basemap === 'satellite' ? 'bg-[#29382B] text-[#BBD0A8]' : 'text-[#A0AA9C]'
+              }`}
+            >
+              <Satellite className="w-3 h-3" /> Satellite
+            </button>
+            <button
+              type="button"
+              onClick={() => setBasemap('street')}
+              className={`px-2 py-1 rounded text-[11px] cursor-pointer ${
+                basemap === 'street' ? 'bg-[#29382B] text-[#BBD0A8]' : 'text-[#A0AA9C]'
+              }`}
+            >
+              Map
+            </button>
+            <button
+              type="button"
+              onClick={() => setBasemap('dark')}
+              className={`px-2 py-1 rounded text-[11px] cursor-pointer ${
+                basemap === 'dark' ? 'bg-[#29382B] text-[#BBD0A8]' : 'text-[#A0AA9C]'
+              }`}
+            >
+              Dark
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setTilted3D((v) => !v)}
+            className={`px-2 py-1 rounded-md cursor-pointer text-[11px] ${
+              tilted3D ? 'bg-[#29382B] text-[#BBD0A8]' : 'bg-[#19221A] text-[#A0AA9C]'
+            }`}
+          >
+            3D Tilt
+          </button>
+
           <button
             type="button"
             onClick={() => setShowStations((v) => !v)}
-            className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+            className={`px-2 py-1 rounded-md cursor-pointer text-[11px] ${
               showStations ? 'bg-[#29382B] text-[#BBD0A8]' : 'bg-[#19221A] text-[#A0AA9C]'
             }`}
           >
@@ -360,16 +492,16 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           <button
             type="button"
             onClick={() => setShowGrid((v) => !v)}
-            className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+            className={`px-2 py-1 rounded-md cursor-pointer text-[11px] ${
               showGrid ? 'bg-[#29382B] text-[#BBD0A8]' : 'bg-[#19221A] text-[#A0AA9C]'
             }`}
           >
-            IMD 0.25° Grid
+            IMD Grid
           </button>
           <button
             type="button"
             onClick={() => setShowRivers((v) => !v)}
-            className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+            className={`px-2 py-1 rounded-md cursor-pointer text-[11px] ${
               showRivers ? 'bg-[#29382B] text-[#BBD0A8]' : 'bg-[#19221A] text-[#A0AA9C]'
             }`}
           >
@@ -378,12 +510,22 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           <button
             type="button"
             onClick={() => setShowGwl((v) => !v)}
-            className={`px-2.5 py-1 rounded-md cursor-pointer transition-colors ${
+            className={`px-2 py-1 rounded-md cursor-pointer text-[11px] ${
               showGwl ? 'bg-[#29382B] text-[#C7B795]' : 'bg-[#19221A] text-[#A0AA9C]'
             }`}
           >
             GWL ({gwlStations.length})
           </button>
+          {onSwitchTo3D && (
+            <button
+              type="button"
+              onClick={onSwitchTo3D}
+              title="Switch to 3D Terrain Model"
+              className="px-2 py-1 rounded-md bg-[#19221A] border border-[#A0AA9C]/15 text-[#A0AA9C] hover:text-[#EDECE3] text-[11px] flex items-center gap-1 cursor-pointer"
+            >
+              <Compass className="w-3 h-3" /> 3D Model
+            </button>
+          )}
           <button
             type="button"
             onClick={handleReset}
@@ -408,13 +550,12 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
         <div ref={containerRef} className="h-full w-full" />
 
         {/* Obsidian Forest Legend */}
-        <div className="absolute bottom-3.5 left-3.5 z-10 px-3.5 py-2 rounded-lg bg-[#141A14]/92 border border-[#A0AA9C]/15 flex items-center gap-3.5 text-[11px]">
+        <div className="absolute bottom-3.5 left-3.5 z-10 px-3.5 py-2 rounded-lg bg-[#141A14]/92 border border-[#A0AA9C]/15 flex items-center gap-3 text-[11px]">
           <span className="text-[#A0AA9C] font-medium">24h Rainfall</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#819A73]" /> Light</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#C7B795]" /> Moderate</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#C88D55]" /> Heavy ≥64.5</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#B85A4A]" /> Very Heavy</span>
-          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#A0AA9C]" /> N/A</span>
         </div>
       </div>
     </div>

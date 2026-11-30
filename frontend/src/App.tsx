@@ -115,6 +115,7 @@ function hydrateMlReplay(base: MonitoringLocation[], replay: any): MonitoringLoc
 export default function App() {
   const [activeView, setActiveView] = useState<WorkspaceView>('overview');
   const [exploreMode, setExploreMode] = useState<'gis2d' | '3d'>('gis2d');
+  const [overviewMapMode, setOverviewMapMode] = useState<'satellite' | '3d'>('satellite');
   const [selectedLocationId, setSelectedLocationId] = useState<string>('OD012');
   const [projection, setProjection] = useState<ProjectionMode>('3d');
   const [contextMode, setContextMode] = useState<ForecastContextMode>('live');
@@ -642,7 +643,8 @@ export default function App() {
             {/* Asymmetric Map Canvas + Editorial Insight Panel */}
             <div className="flex-1 flex gap-4 min-h-0 overflow-hidden">
               <div className="flex-1 min-w-0 h-full">
-                {activeView === 'explore-map' && exploreMode === 'gis2d' ? (
+                {(activeView === 'explore-map' && exploreMode === 'gis2d') ||
+                (activeView === 'overview' && overviewMapMode === 'satellite') ? (
                   <OdishaMapLibre
                     locations={activeLocations}
                     selectedLocationId={selectedLocationId}
@@ -653,23 +655,37 @@ export default function App() {
                     multiplier={effectiveMultiplier}
                     riverStations={riverStations}
                     gwlStations={gwlStations}
+                    onSwitchTo3D={
+                      activeView === 'overview' ? () => setOverviewMapMode('3d') : undefined
+                    }
                   />
                 ) : (
-                  <GeoTerrainCanvas
-                    locations={activeLocations}
-                    selectedLocationId={selectedLocationId}
-                    onSelectLocation={setSelectedLocationId}
-                    projection={projection}
-                    onChangeProjection={setProjection}
-                    layers={layers}
-                    onToggleLayer={handleToggleLayer}
-                    timeStepIndex={timeStepIndex}
-                    onChangeTimeStep={setTimeStepIndex}
-                    isPlaying={isPlaying}
-                    onTogglePlay={() => setIsPlaying((p) => !p)}
-                    multiplier={effectiveMultiplier}
-                    contextMode={contextMode}
-                  />
+                  <div className="relative h-full w-full">
+                    {activeView === 'overview' && (
+                      <button
+                        type="button"
+                        onClick={() => setOverviewMapMode('satellite')}
+                        className="absolute top-3.5 right-3.5 z-30 px-2.5 py-1.5 rounded-lg bg-[#141A14]/92 border border-[#A0AA9C]/20 text-xs text-[#BBD0A8] hover:bg-[#29382B] cursor-pointer"
+                      >
+                        Switch to Satellite Map
+                      </button>
+                    )}
+                    <GeoTerrainCanvas
+                      locations={activeLocations}
+                      selectedLocationId={selectedLocationId}
+                      onSelectLocation={setSelectedLocationId}
+                      projection={projection}
+                      onChangeProjection={setProjection}
+                      layers={layers}
+                      onToggleLayer={handleToggleLayer}
+                      timeStepIndex={timeStepIndex}
+                      onChangeTimeStep={setTimeStepIndex}
+                      isPlaying={isPlaying}
+                      onTogglePlay={() => setIsPlaying((p) => !p)}
+                      multiplier={effectiveMultiplier}
+                      contextMode={contextMode}
+                    />
+                  </div>
                 )}
               </div>
 
