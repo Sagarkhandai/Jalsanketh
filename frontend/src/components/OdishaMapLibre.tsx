@@ -91,27 +91,51 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
         !q ||
         l.name.toLowerCase().includes(q) ||
         l.district.toLowerCase().includes(q) ||
+        l.basin.toLowerCase().includes(q) ||
         l.code.toLowerCase().includes(q);
       return okD && okQ;
     });
   }, [locations, districtFilter, searchQuery]);
 
-  // Initialize MapLibre GL JS with Real Satellite + Street + Obsidian Dark raster layers
+  // Initialize MapLibre GL JS with fast 4-subdomain Google Hybrid + Street + Dark Gray tiles
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const map = new maplibregl.Map({
       container: containerRef.current,
+      fadeDuration: 0,
       style: {
         version: 8,
         sources: {
-          esriSat: {
+          googleHybrid: {
             type: 'raster',
             tiles: [
-              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+              'https://mt0.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+              'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+              'https://mt2.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+              'https://mt3.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
             ],
             tileSize: 256,
-            attribution: 'Tiles &copy; Esri — World Imagery',
+            attribution: 'Imagery &copy; Google',
+          },
+          googleStreet: {
+            type: 'raster',
+            tiles: [
+              'https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+              'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+              'https://mt2.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+              'https://mt3.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+            ],
+            tileSize: 256,
+            attribution: 'Map &copy; Google',
+          },
+          esriDark: {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            attribution: 'Tiles &copy; Esri',
           },
           esriLabels: {
             type: 'raster',
@@ -120,34 +144,18 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
             ],
             tileSize: 256,
           },
-          esriStreet: {
-            type: 'raster',
-            tiles: [
-              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-            attribution: 'Tiles &copy; Esri — World Street Map',
-          },
-          esriDark: {
-            type: 'raster',
-            tiles: [
-              'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-            attribution: 'Tiles &copy; Esri — Dark Gray Canvas',
-          },
         },
         layers: [
           {
             id: 'layer-satellite',
             type: 'raster',
-            source: 'esriSat',
+            source: 'googleHybrid',
             layout: { visibility: 'visible' },
           },
           {
             id: 'layer-street',
             type: 'raster',
-            source: 'esriStreet',
+            source: 'googleStreet',
             layout: { visibility: 'none' },
           },
           {
@@ -165,14 +173,14 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
             id: 'layer-labels',
             type: 'raster',
             source: 'esriLabels',
-            layout: { visibility: 'visible' },
+            layout: { visibility: 'none' },
           },
         ],
       },
       center: ODISHA_CENTER,
       zoom: 6.5,
       minZoom: 5.5,
-      maxZoom: 17,
+      maxZoom: 18,
       pitch: 0,
     });
 
@@ -187,15 +195,15 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
     };
   }, []);
 
-  // Switch basemap visibility cleanly without destroying markers
+  // Switch basemap visibility
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
     const apply = () => {
       map.setLayoutProperty('layer-satellite', 'visibility', basemap === 'satellite' ? 'visible' : 'none');
-      map.setLayoutProperty('layer-labels', 'visibility', basemap === 'satellite' || basemap === 'dark' ? 'visible' : 'none');
       map.setLayoutProperty('layer-street', 'visibility', basemap === 'street' ? 'visible' : 'none');
       map.setLayoutProperty('layer-dark', 'visibility', basemap === 'dark' ? 'visible' : 'none');
+      map.setLayoutProperty('layer-labels', 'visibility', basemap === 'dark' ? 'visible' : 'none');
     };
     if (map.isStyleLoaded()) apply();
     else map.once('load', apply);
@@ -203,13 +211,62 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
 
   // Toggle 3D angled pitch
   useEffect(() => {
-    mapRef.current?.easeTo({ pitch: tilted3D ? 45 : 0, duration: 500 });
+    mapRef.current?.easeTo({ pitch: tilted3D ? 45 : 0, duration: 450 });
   }, [tilted3D]);
 
   useEffect(() => {
     const t = setTimeout(() => mapRef.current?.resize(), 120);
     return () => clearTimeout(t);
   }, [isFullscreen]);
+
+  // Auto fly-to when district filter or search matches
+  const flyToMatches = (matches: MonitoringLocation[]) => {
+    const map = mapRef.current;
+    if (!map || matches.length === 0) return;
+    if (matches.length === 1) {
+      const target = matches[0];
+      onSelectLocation(target.id);
+      map.flyTo({ center: [target.lon, target.lat], zoom: 10.2, duration: 650 });
+    } else {
+      const avgLon = matches.reduce((s, l) => s + l.lon, 0) / matches.length;
+      const avgLat = matches.reduce((s, l) => s + l.lat, 0) / matches.length;
+      onSelectLocation(matches[0].id);
+      map.flyTo({ center: [avgLon, avgLat], zoom: 8.6, duration: 650 });
+    }
+  };
+
+  const handleDistrictChange = (nextDistrict: string) => {
+    setDistrictFilter(nextDistrict);
+    if (nextDistrict === 'ALL') {
+      mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.5, duration: 650 });
+      return;
+    }
+    const matches = locations.filter((l) => l.district === nextDistrict);
+    flyToMatches(matches);
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    const q = val.trim().toLowerCase();
+    if (q.length >= 3) {
+      const matches = locations.filter(
+        (l) =>
+          l.name.toLowerCase().includes(q) ||
+          l.district.toLowerCase().includes(q) ||
+          l.code.toLowerCase().includes(q),
+      );
+      if (matches.length > 0 && matches.length <= 4) {
+        flyToMatches(matches);
+      }
+    }
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (filtered.length > 0) {
+      flyToMatches(filtered);
+    }
+  };
 
   // Update IMD 0.25° GeoJSON grid cells
   useEffect(() => {
@@ -362,11 +419,14 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
         lbl.textContent = `${loc.name.split('/')[0]} ${rain != null ? `${rain.toFixed(0)}mm` : ''}`;
 
         el.appendChild(dot);
-        if (loc.isFeatured || selected) {
+        if (loc.isFeatured || selected || districtFilter !== 'ALL' || searchQuery.trim().length > 0) {
           el.appendChild(lbl);
         }
 
-        el.addEventListener('click', () => onSelectLocation(loc.id));
+        el.addEventListener('click', () => {
+          onSelectLocation(loc.id);
+          map.flyTo({ center: [loc.lon, loc.lat], zoom: Math.max(map.getZoom(), 9.2), duration: 550 });
+        });
 
         const popup = new maplibregl.Popup({ offset: 14 }).setHTML(`
           <div style="font-size:12px;min-width:215px;line-height:1.45;">
@@ -386,13 +446,13 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
         );
       });
     }
-  }, [filtered, selectedLocationId, contextMode, historicalSource, timeStepIndex, multiplier, showStations, showRivers, showGwl, riverStations, gwlStations, onSelectLocation]);
+  }, [filtered, selectedLocationId, contextMode, historicalSource, timeStepIndex, multiplier, showStations, showRivers, showGwl, riverStations, gwlStations, districtFilter, searchQuery, onSelectLocation]);
 
   const handleReset = () => {
     setDistrictFilter('ALL');
     setSearchQuery('');
     setTilted3D(false);
-    mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.5, pitch: 0, duration: 700 });
+    mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.5, pitch: 0, duration: 650 });
   };
 
   return (
@@ -403,22 +463,27 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           : 'relative flex flex-col h-full w-full rounded-xl surface-matte overflow-hidden'
       }
     >
-      {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#141A14] border-b border-[#A0AA9C]/14">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Compact Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#141A14] border-b border-[#A0AA9C]/14">
+        <form onSubmit={handleSearchSubmit} className="flex items-center gap-1.5">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[#A0AA9C] absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search station or district..."
-              className="h-7 w-40 rounded-lg bg-[#19221A] border border-[#A0AA9C]/18 pl-8 pr-6 text-xs text-[#EDECE3] placeholder:text-[#A0AA9C]/60 focus:outline-none focus:border-[#819A73]"
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Search place (e.g. Baleshwar)..."
+              className="h-7 w-44 rounded-lg bg-[#19221A] border border-[#A0AA9C]/18 pl-8 pr-6 text-xs text-[#EDECE3] placeholder:text-[#A0AA9C]/60 focus:outline-none focus:border-[#819A73]"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  if (districtFilter === 'ALL') {
+                    mapRef.current?.flyTo({ center: ODISHA_CENTER, zoom: 6.5, duration: 550 });
+                  }
+                }}
                 className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[#A0AA9C] hover:text-[#EDECE3]"
               >
                 <X className="w-3.5 h-3.5" />
@@ -427,7 +492,7 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
           </div>
           <select
             value={districtFilter}
-            onChange={(e) => setDistrictFilter(e.target.value)}
+            onChange={(e) => handleDistrictChange(e.target.value)}
             className="h-7 rounded-lg bg-[#19221A] border border-[#A0AA9C]/18 px-2 text-xs text-[#EDECE3]"
           >
             {districts.map((d) => (
@@ -436,10 +501,9 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
               </option>
             ))}
           </select>
-        </div>
+        </form>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {/* Real Satellite / Street / Dark Switcher */}
+        <div className="flex flex-wrap items-center gap-1 text-xs">
           <div className="p-0.5 rounded-md bg-[#101310] border border-[#A0AA9C]/15 flex items-center gap-0.5">
             <button
               type="button"
@@ -523,7 +587,7 @@ export const OdishaMapLibre: React.FC<OdishaMapLibreProps> = ({
               title="Switch to 3D Terrain Model"
               className="px-2 py-1 rounded-md bg-[#19221A] border border-[#A0AA9C]/15 text-[#A0AA9C] hover:text-[#EDECE3] text-[11px] flex items-center gap-1 cursor-pointer"
             >
-              <Compass className="w-3 h-3" /> 3D Model
+              <Compass className="w-3 h-3" /> 3D
             </button>
           )}
           <button

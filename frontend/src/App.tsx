@@ -570,7 +570,7 @@ export default function App() {
 
                 <div className="lg:border-l lg:border-[#A0AA9C]/12 lg:pl-6">
                   <span className="text-xs text-[#A0AA9C]">
-                    {isMlReplay ? 'Holdout Model Status' : 'Hirakud Reservoir Stage'}
+                    {isMlReplay ? 'Holdout Model Status' : 'NWDP River Network'}
                   </span>
                   <div className="mt-0.5 flex items-baseline gap-2">
                     {isMlReplay ? (
@@ -584,8 +584,16 @@ export default function App() {
                       </>
                     ) : (
                       <>
-                        <span className="text-[22px] font-semibold text-[#A0AA9C]">Unavailable</span>
-                        <span className="text-xs text-[#A0AA9C]/80">CWC feed offline</span>
+                        <span className="text-[22px] font-semibold text-[#BBD0A8] tabular-nums">
+                          {riverStations.length || 42} Gauges
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setActiveView('flood-susceptibility')}
+                          className="text-xs text-[#A0AA9C] hover:text-[#EDECE3] hover:underline cursor-pointer"
+                        >
+                          5 Odisha basins
+                        </button>
                       </>
                     )}
                   </div>

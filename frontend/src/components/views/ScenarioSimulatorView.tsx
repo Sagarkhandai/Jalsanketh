@@ -225,10 +225,18 @@ export const ScenarioSimulatorView: React.FC<Props> = ({
               </span>
             </div>
             <div className="flex justify-between pt-2 border-t border-[#A0AA9C]/10">
-              <span className="text-[#A0AA9C]">Scaled NWP Peak (3D Map)</span>
+              <span className="text-[#A0AA9C]">Scaled NWP Peak (Map)</span>
               <span className="tech-num text-[#EDECE3] font-semibold">
                 {scenarioSummary.peakRainfallMm !== null
-                  ? `${scenarioSummary.peakRainfallMm.toFixed(1)} mm`
+                  ? `${scenarioSummary.peakRainfallMm.toFixed(1)} mm (${scenarioSummary.peakLocation?.name})`
+                  : 'Unavailable'}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#A0AA9C]">Stations ≥ 64.5 mm (Scaled)</span>
+              <span className="tech-num text-[#BBD0A8] font-semibold">
+                {scenarioSummary.reportingCount > 0
+                  ? `${scenarioSummary.heavyCount} of ${scenarioSummary.reportingCount}`
                   : 'Unavailable'}
               </span>
             </div>
@@ -239,7 +247,7 @@ export const ScenarioSimulatorView: React.FC<Props> = ({
             onClick={onReturnToOverview}
             className="w-full py-2.5 rounded-lg bg-[#BBD0A8] hover:bg-[#cde0bc] text-[#101310] text-xs font-semibold cursor-pointer transition-colors"
           >
-            View Scenario on 3D Landscape
+            View Scenario on Satellite Map
           </button>
         </div>
       </div>
