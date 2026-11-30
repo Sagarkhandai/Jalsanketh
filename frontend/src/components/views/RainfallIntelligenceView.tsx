@@ -51,6 +51,11 @@ export const RainfallIntelligenceView: React.FC<Props> = ({
 
   const selected = locations.find((l) => l.id === selectedLocationId) || locations[0];
   const isMlReplay = contextMode === 'historical' && historicalSource === 'ml_replay';
+  const latestHoldout = stationPreds.length > 0 ? stationPreds[stationPreds.length - 1] : null;
+  const displayMlPred = selected?.mlPredictedMm ?? latestHoldout?.predicted_mm ?? null;
+  const displayMlObs = selected?.mlObservedMm ?? latestHoldout?.target_mm ?? null;
+  const displayMlScore = selected?.mlHeavyScore ?? latestHoldout?.score ?? null;
+  const displayMlDate = selected?.mlIssueDate ?? latestHoldout?.issue_date ?? null;
 
   useEffect(() => {
     let active = true;
@@ -104,7 +109,9 @@ export const RainfallIntelligenceView: React.FC<Props> = ({
         <div className="surface-matte rounded-xl p-5 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs text-[#C7B795] font-medium">Supervised ML Model (Persisted)</span>
+              <span className="text-xs text-[#C7B795] font-medium">
+                Supervised ML Model ({displayMlDate ? `Holdout ${displayMlDate}` : 'Persisted'})
+              </span>
               <h2 className="font-editorial text-2xl text-[#EDECE3] mt-0.5">{selected?.name}</h2>
               <p className="text-xs text-[#A0AA9C]">
                 {selected?.code} · {selected?.district} · IMD Grid {selected?.gridLat}°N, {selected?.gridLon}°E
@@ -113,7 +120,7 @@ export const RainfallIntelligenceView: React.FC<Props> = ({
             <select
               value={selectedLocationId}
               onChange={(e) => onSelectLocation(e.target.value)}
-              className="h-8 rounded-lg bg-[#141A14] border border-[#A0AA9C]/20 px-2.5 text-xs text-[#EDECE3]"
+              className="h-8 max-w-[205px] rounded-lg bg-[#141A14] border border-[#A0AA9C]/20 px-2.5 text-xs text-[#EDECE3]"
             >
               {locations.map((l) => (
                 <option key={l.id} value={l.id}>
@@ -125,20 +132,20 @@ export const RainfallIntelligenceView: React.FC<Props> = ({
           <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#A0AA9C]/12 text-xs">
             <div className="rounded-lg bg-[#141A14] p-3 border border-[#A0AA9C]/10">
               <span className="text-[#A0AA9C] block">Ridge 24h Estimate</span>
-              <span className="tech-num text-xl font-semibold text-[#BBD0A8] mt-1 block">
-                {selected?.mlPredictedMm != null ? `${selected.mlPredictedMm.toFixed(2)} mm` : 'Replay Mode'}
+              <span className="tech-num text-lg font-semibold text-[#BBD0A8] mt-1 block">
+                {displayMlPred != null ? `${Number(displayMlPred).toFixed(2)} mm` : 'N/A'}
               </span>
             </div>
             <div className="rounded-lg bg-[#141A14] p-3 border border-[#A0AA9C]/10">
               <span className="text-[#A0AA9C] block">IMD Grid Ground Truth</span>
-              <span className="tech-num text-xl font-semibold text-[#C7B795] mt-1 block">
-                {selected?.mlObservedMm != null ? `${selected.mlObservedMm.toFixed(2)} mm` : 'Replay Mode'}
+              <span className="tech-num text-lg font-semibold text-[#C7B795] mt-1 block">
+                {displayMlObs != null ? `${Number(displayMlObs).toFixed(2)} mm` : 'N/A'}
               </span>
             </div>
             <div className="rounded-lg bg-[#141A14] p-3 border border-[#A0AA9C]/10">
               <span className="text-[#A0AA9C] block">XGBoost Score</span>
-              <span className="tech-num text-xl font-semibold text-[#EDECE3] mt-1 block">
-                {selected?.mlHeavyScore != null ? selected.mlHeavyScore.toFixed(4) : 'N/A'}
+              <span className="tech-num text-lg font-semibold text-[#EDECE3] mt-1 block">
+                {displayMlScore != null ? Number(displayMlScore).toFixed(4) : 'N/A'}
               </span>
             </div>
           </div>
