@@ -1,4 +1,4 @@
-# JAL-SANKETH · Odisha Environmental & Flood Intelligence (SIH26071)
+# LOCALIZED HEAVY RAINFALL RISK PREDICTION · Odisha Environmental & Flood Intelligence (SIH26071)
 
 Approved **Google Stitch Obsidian Forest** frontend (`React 18 + TypeScript + Vite + Tailwind CSS v4 + Three.js + MapLibre GL JS + Recharts`) integrated directly with a **Python FastAPI** backend serving authentic **NWDP** observations, **IMD 0.25° gridded rainfall targets**, persisted **XGBoost + Ridge** supervised ML models, **ERA5 Reanalysis** archives, and live **Open-Meteo NWP** telemetry across **24 Odisha monitoring stations (`OD001`–`OD024`)**.
 
@@ -6,7 +6,7 @@ Approved **Google Stitch Obsidian Forest** frontend (`React 18 + TypeScript + Vi
 
 ## Quick Start (Windows)
 
-From `JALSANKETH-SIH2026`:
+From `LOCALIZED HEAVY RAINFALL RISK PREDICTION-SIH2026`:
 
 ```powershell
 .\start.ps1
